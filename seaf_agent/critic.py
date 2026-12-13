@@ -12,6 +12,7 @@ import json
 import logging
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Annotated, Any, Dict, List, Optional
 
@@ -69,7 +70,7 @@ async def node_hitl_pause(state: CriticState) -> dict:
         if not state.get("hitl_approved", True):
             log.info("HitL rejected execution. Escalating.")
             return {
-                "critic_verdict": "ESCALATE",
+                "critic_verdict": "HITL_REJECTED",
                 "exec_result": {"stdout": "", "stderr": "Execution cancelled by user.", "exit_code": -1},
             }
 
@@ -78,6 +79,9 @@ async def node_hitl_pause(state: CriticState) -> dict:
 
 async def node_sandbox_execute(state: CriticState) -> dict:
     """Executes generated code in safe subprocess sandbox."""
+    if state.get("critic_verdict") == "HITL_REJECTED":
+        return {}
+
     code = state.get("generated_code", "")
     attempt = state.get("exec_attempts", 0)
 
@@ -99,6 +103,9 @@ async def node_sandbox_execute(state: CriticState) -> dict:
 
 async def node_critic_evaluate(state: CriticState) -> dict:
     """Evaluates execution outcome, auto-installs missing dependencies, or determines patch need."""
+    if state.get("critic_verdict") == "HITL_REJECTED":
+        return {"critic_verdict": "HITL_REJECTED"}
+
     exec_res = state.get("exec_result", {})
     attempts = state.get("exec_attempts", 1)
     cycle_log = list(state.get("cycle_log", []))
@@ -208,20 +215,35 @@ async def node_log_success(state: CriticState) -> dict:
     code = state.get("generated_code", "")
     scope = state.get("target_scope", "sda.coding")
     prompt = state.get("raw_prompt", "Coding Task")
+    verdict = state.get("critic_verdict", "ESCALATE").upper()
+    ts = int(time.time() * 1000)
 
-    # 1. Dual-tier scoped memory write
-    memory_engine.store_frame(
-        scope=scope,
-        key=f"solution_{int(asyncio.get_event_loop().time() * 1000)}",
-        value=f"Task: {prompt} | Lines of code: {len(code.splitlines())}",
-        sensitivity="INTERNAL",
-        author="SEAF_CRITIC_AGENT",
-    )
+    if verdict == "PASS":
+        # 1. Dual-tier scoped memory write
+        memory_engine.store_frame(
+            scope=scope,
+            key=f"solution_{ts}",
+            value=f"Task: {prompt} | Status: PASS | Lines: {len(code.splitlines())}",
+            sensitivity="INTERNAL",
+            author="SEAF_CRITIC_AGENT",
+        )
 
-    # 2. ChromaDB experience store write
-    rag_engine.store_experience(problem=prompt, solution=code)
+        # 2. ChromaDB experience store write
+        rag_engine.store_experience(problem=prompt, solution=code)
+        log.info("Success logged to Scoped Memory (%s) and ChromaDB experience store", scope)
+    else:
+        parsed = state.get("parsed_error", {})
+        err_msg = parsed.get("exc_message") or (state.get("exec_result", {}).get("stderr") or "Execution halted")[:150]
+        err_msg = err_msg.replace("\n", " ").strip()
+        memory_engine.store_frame(
+            scope=scope,
+            key=f"escalation_{ts}",
+            value=f"Task: {prompt} | Status: {verdict} | Error: {err_msg}",
+            sensitivity="INTERNAL",
+            author="SEAF_CRITIC_AGENT",
+        )
+        log.info("Outcome (%s) logged to Scoped Memory (%s)", verdict, scope)
 
-    log.info("Success logged to Scoped Memory (%s) and ChromaDB experience store", scope)
     return {}
 
 
@@ -233,7 +255,8 @@ def edge_verdict_router(state: CriticState) -> str:
         return "patcher"
     elif verdict == "retry_same":
         return "sandbox_execute"
-    return "end"
+    # Route all terminal outcomes (ESCALATE, HITL_REJECTED, etc.) to log_success for persistent audit
+    return "log_success"
 
 
 def build_full_graph() -> Any:

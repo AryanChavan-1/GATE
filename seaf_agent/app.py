@@ -139,6 +139,7 @@ class SEAFDesktopApp(ctk.CTk):
         self.scope_menu = ctk.CTkOptionMenu(
             self.sidebar,
             values=["sda.coding", "sda.finance.payroll", "sda.engineering.backend", "sda.global"],
+            command=self._on_scope_changed,
         )
         self.scope_menu.grid(row=11, column=0, sticky="ew", padx=20, pady=(2, 12))
         self.scope_menu.set("sda.coding")
@@ -253,6 +254,7 @@ class SEAFDesktopApp(ctk.CTk):
         self.memory_box = ctk.CTkTextbox(self.tab_memory, font=ctk.CTkFont(family="Consolas", size=12))
         self.memory_box.grid(row=0, column=0, sticky="nsew", padx=5, pady=5)
         self.memory_box.configure(state="disabled")
+        self._refresh_memory_box(self.scope_menu.get())
 
     # =========================================================================
     # TELEMETRY POLLING (Background Thread)
@@ -491,14 +493,36 @@ class SEAFDesktopApp(ctk.CTk):
         self.critic_box.configure(state="disabled")
 
     def _update_memory_box(self, state: dict):
-        scope = state.get("target_scope", "sda.coding")
+        scope = state.get("target_scope", self.scope_menu.get())
+        self._refresh_memory_box(scope)
+
+    def _refresh_memory_box(self, scope: str):
         frames = memory_engine.query_memory(scope)
+        hierarchy = memory_engine._build_scope_hierarchy(scope)
         self.memory_box.configure(state="normal")
         self.memory_box.delete("0.0", "end")
-        self.memory_box.insert("0.0", f"SCOPED MEMORY HIERARCHY: {scope}\nTotal Frames: {len(frames)}\n\n")
-        for f in frames[-10:]:
-            self.memory_box.insert("end", f"[{f['timestamp'][:19]}] [{f['scope']}] {f['key']} = {f['value']}\n")
+        self.memory_box.insert(
+            "0.0",
+            f"SCOPED MEMORY HIERARCHY: {scope}\n"
+            f"Inherited Path: {' -> '.join(hierarchy)}\n"
+            f"Total Frames: {len(frames)}\n"
+            + "=" * 60 + "\n\n"
+        )
+        if not frames:
+            self.memory_box.insert("end", "(No memory frames recorded under this scope yet)\n")
+        else:
+            for f in frames:
+                self.memory_box.insert(
+                    "end",
+                    f"[{f['timestamp'][:19]}] [{f['scope']}] {f['key']}\n"
+                    f"  Value: {f['value']}\n"
+                    f"  Author: {f.get('author', 'N/A')} | Sensitivity: {f.get('sensitivity', 'INTERNAL')}\n\n"
+                )
+        self.memory_box.see("end")
         self.memory_box.configure(state="disabled")
+
+    def _on_scope_changed(self, new_scope: str):
+        self._refresh_memory_box(new_scope)
 
     def _on_pipeline_done(self, state: CriticState):
         self.is_running = False
