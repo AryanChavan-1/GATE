@@ -48,3 +48,12 @@ SOVEREIGN_CLOUD_MODEL = os.getenv("SEAF_SOVEREIGN_CLOUD_MODEL", "sovereign-70b-i
 MAX_RETRIES = int(os.getenv("CRITIC_MAX_RETRIES", "3"))
 EXEC_TIMEOUT_SEC = int(os.getenv("EXEC_TIMEOUT_SEC", "120"))
 PONYTAIL_STRICT = os.getenv("PONYTAIL_STRICT", "false").lower() == "true"
+
+# True-Edge Backends (BitNet CPU, Bare-Metal Token Appliances, NPUs, TMO/ECLD Tier-3 Routing)
+BITNET_CLI_PATH = os.getenv("SEAF_BITNET_CLI", "llama-cli")
+BITNET_MODEL_PATH = os.getenv("SEAF_BITNET_MODEL", "./models/BitNet-b1.58-2B-4T/ggml-model-i2_s.gguf")
+BAREMETAL_APPLIANCE_URL = os.getenv("SEAF_BAREMETAL_URL", "http://127.0.0.1:8080/v1/chat/completions")
+BAREMETAL_MODEL = os.getenv("SEAF_BAREMETAL_MODEL", "qwen3-0.6b-q8_0")
+HAILO_ENDPOINT = os.getenv("SEAF_HAILO_ENDPOINT", "http://127.0.0.1:8000/api/chat")
+TIER3_TARGET = os.getenv("SEAF_TIER3_TARGET", "auto")  # auto | bare_metal | sovereign_vdc | local_bitnet
+NPU_SAFE_MODE = os.getenv("SEAF_NPU_SAFE", "false").lower() == "true"

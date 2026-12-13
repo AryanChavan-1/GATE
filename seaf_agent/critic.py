@@ -37,10 +37,19 @@ from seaf_agent.config import (
 )
 from seaf_agent.memory import memory_engine
 from seaf_agent.rag import rag_engine
+from seaf_agent.tools.filters import recover_and_validate_tool_call
 from seaf_agent.tools.sandbox import execute_python_code
 from seaf_agent.tools.traceback_parser import parse_traceback
 
 log = logging.getLogger("seaf.critic")
+
+
+def validate_tool_proposal(
+    raw_output: str,
+    tool_schemas: Dict[str, Dict[str, Any]],
+) -> Dict[str, Any]:
+    """Deterministic sub-2B tool-call gate executed ahead of AST review/sandbox."""
+    return recover_and_validate_tool_call(raw_output, tool_schemas)
 
 
 class CriticState(AgentState):
@@ -54,6 +63,9 @@ class CriticState(AgentState):
     hitl_approved: bool
     hitl_event: Any
     hitl_callback: Any
+    tool_schemas: Dict[str, Dict[str, Any]]
+    tool_proposal_raw: str
+    tool_validation: Dict[str, Any]
 
 
 async def node_hitl_pause(state: CriticState) -> dict:
@@ -78,9 +90,26 @@ async def node_hitl_pause(state: CriticState) -> dict:
 
 
 async def node_sandbox_execute(state: CriticState) -> dict:
-    """Executes generated code in safe subprocess sandbox."""
+    """Executes generated code in safe subprocess sandbox after optional tool schema gate."""
     if state.get("critic_verdict") == "HITL_REJECTED":
         return {}
+
+    tool_schemas = state.get("tool_schemas")
+    tool_raw = state.get("tool_proposal_raw")
+    if tool_schemas and tool_raw is not None:
+        gate = validate_tool_proposal(tool_raw, tool_schemas)
+        if not gate["valid"]:
+            attempt = state.get("exec_attempts", 0)
+            return {
+                "tool_validation": gate,
+                "exec_result": {
+                    "stdout": "",
+                    "stderr": f"ToolSchemaGateError ({gate['error_category']}): invalid sub-2B tool proposal",
+                    "exit_code": -2,
+                    "duration_sec": 0.0,
+                },
+                "exec_attempts": attempt + 1,
+            }
 
     code = state.get("generated_code", "")
     attempt = state.get("exec_attempts", 0)

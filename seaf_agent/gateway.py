@@ -20,13 +20,16 @@ import urllib.request
 from typing import Dict, Any, Optional
 
 from seaf_agent.config import (
+    BAREMETAL_APPLIANCE_URL,
+    BAREMETAL_MODEL,
     OLLAMA_BASE_URL,
     LOCAL_CODING_SLM,
     LOCAL_FALLBACK_SLM,
     SOVEREIGN_VDC_ENDPOINT,
     SOVEREIGN_CLOUD_MODEL,
+    TIER3_TARGET,
 )
-from seaf_agent.sovereign_connector import sovereign_connector
+from seaf_agent.sovereign_connector import bitnet_backend, sovereign_connector
 
 log = logging.getLogger("seaf.gateway")
 
@@ -118,6 +121,52 @@ class SEAFHybridGateway:
             "gateway_latency_ms": round(latency_ms, 4),
         }
 
+    def score_tier3_targets(
+        self,
+        sanitized_prompt: str,
+        target_override: str = TIER3_TARGET,
+    ) -> Dict[str, Any]:
+        """
+        TMO/ECLD-style deterministic latency/energy scorer for sanitized Tier-3 offload.
+        Called ONLY after PII inspection & sanitization + SecurityError recheck pass.
+        """
+        est_tokens = max(1, len(sanitized_prompt) // 4)
+        # Heuristic (latency_ms_est, energy_mj_est) normalized cost J = 0.6*lat + 0.4*energy
+        candidates = {
+            "local_bitnet": {
+                "est_latency_ms": round(120.0 + est_tokens * 29.0, 1),
+                "est_energy_mj": round(est_tokens * 28.0, 1),
+                "available": bitnet_backend.is_available(),
+            },
+            "bare_metal": {
+                "est_latency_ms": round(45.0 + est_tokens * 7.5, 1),
+                "est_energy_mj": round(est_tokens * 35.0, 1),
+                "available": True,
+            },
+            "sovereign_vdc": {
+                "est_latency_ms": round(210.0 + est_tokens * 4.5, 1),
+                "est_energy_mj": round(est_tokens * 65.0, 1),
+                "available": True,
+            },
+        }
+        for info in candidates.values():
+            info["score"] = round(0.6 * (info["est_latency_ms"] / 100.0) + 0.4 * (info["est_energy_mj"] / 1000.0), 4)
+
+        if target_override in candidates:
+            chosen = target_override
+            reason = f"Explicit Tier-3 target override ({chosen})"
+        else:
+            viable = {k: v for k, v in candidates.items() if v["available"]}
+            chosen = min(viable, key=lambda k: viable[k]["score"])
+            reason = f"TMO/ECLD min-cost target ({chosen}, score={candidates[chosen]['score']})"
+
+        return {
+            "selected_target": chosen,
+            "reason": reason,
+            "est_tokens": est_tokens,
+            "candidates": candidates,
+        }
+
     def generate_local(self, prompt: str, model: Optional[str] = None, system_prompt: Optional[str] = None) -> Dict[str, Any]:
         """Executes prompt via local Ollama instance on localhost."""
         target_model = model or self.local_model
@@ -162,6 +211,7 @@ class SEAFHybridGateway:
         prompt: str,
         task_complexity_tier: int = 1,
         system_prompt: Optional[str] = None,
+        tier3_target: str = TIER3_TARGET,
     ) -> Dict[str, Any]:
         """
         Executes routed request. Enforces Security Invariant and Pitfall 4 fail-safe:
@@ -201,12 +251,42 @@ class SEAFHybridGateway:
                 "execution": fallback_res,
             }
 
-        # Dispatch via circuit-breaker connector
+        # Score sanitized Tier-3 target via TMO/ECLD heuristic (strictly downstream of PII checks)
+        tmo = self.score_tier3_targets(sanitized, target_override=tier3_target)
+        selected = tmo["selected_target"]
+
+        if selected == "local_bitnet":
+            bitnet_res = bitnet_backend.generate(sanitized)
+            if bitnet_res.get("status") != "SUCCESS":
+                bitnet_res = self.generate_local(sanitized, model=self.fallback_model, system_prompt=system_prompt)
+            return {
+                "destination": "LOCAL_OFFLINE_EDGE",
+                "final_prompt": sanitized,
+                "route_metadata": {**route, "tmo_routing": tmo},
+                "execution": bitnet_res,
+            }
+
+        if selected == "bare_metal":
+            bm_res = sovereign_connector.send_bare_metal_request(
+                sanitized,
+                system_prompt=system_prompt,
+                endpoint=BAREMETAL_APPLIANCE_URL,
+                model=BAREMETAL_MODEL,
+            )
+            is_remote_bm = bm_res.get("backend") == "bare-metal-appliance"
+            return {
+                "destination": "BARE_METAL_APPLIANCE" if is_remote_bm else "LOCAL_OFFLINE_EDGE",
+                "final_prompt": sanitized,
+                "route_metadata": {**route, "tmo_routing": tmo},
+                "execution": bm_res,
+            }
+
+        # Dispatch via circuit-breaker Sovereign VDC connector
         cloud_res = sovereign_connector.send_sovereign_request(sanitized, system_prompt=system_prompt)
         return {
             "destination": "SOVEREIGN_CLOUD" if cloud_res.get("circuit_breaker") == "CLOSED" else "LOCAL_OFFLINE_EDGE",
             "final_prompt": sanitized,
-            "route_metadata": route,
+            "route_metadata": {**route, "tmo_routing": tmo},
             "execution": cloud_res,
         }
 

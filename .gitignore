@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+_sda_tmp/
+benchmarks/raw_downloads/
+seaf_agent/data/frames.db-wal
+seaf_agent/data/frames.db-shm

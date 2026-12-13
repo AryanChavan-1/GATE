@@ -83,14 +83,24 @@ class SEAFDeclarativeOrchestrator:
         # Step 1: Single sample of telemetry per invocation
         telemetry_sample = telemetry.sample()
 
-        # Step 2: INT4 AutoRound 4x memory scaling calculation
-        scale = 4.0 if "INT4" in self.quant_profile else 1.0
+        # Step 2: Quantization memory scaling (1.58-bit W1.58A8 = 5x / ~0.2x, INT4 = 4x / 0.25x)
+        prof_upper = self.quant_profile.upper()
+        if any(tok in prof_upper for tok in ("1.58", "1_58", "BITNET", "I2_S")):
+            scale = 5.0
+        elif "INT4" in prof_upper or "Q4" in prof_upper:
+            scale = 4.0
+        elif "Q5" in prof_upper:
+            scale = 3.2
+        elif "Q8" in prof_upper:
+            scale = 2.0
+        else:
+            scale = 1.0
         declared_footprints = [
             self.agent_registry[step["agent"]]["memory_cost_mb"]
             for step in pipeline if step["agent"] in self.agent_registry
         ]
         peak_raw_mb = max(declared_footprints) if declared_footprints else 0
-        peak_int4_mb = peak_raw_mb / scale
+        peak_int4_mb = round(peak_raw_mb / scale, 2)
 
         policy = self._compute_throttle_policy(peak_int4_mb, telemetry_sample)
 
@@ -140,6 +150,7 @@ class SEAFDeclarativeOrchestrator:
             "vram_peak_mb": peak_int4_mb,
             "vram_budget_mb": self.vram_budget_mb,
             "quantization_profile": self.quant_profile,
+            "quantization_scale": scale,
             "policy": policy,
             "system_pressure": telemetry_sample,
             "step_results": step_results,
