@@ -12,6 +12,8 @@ FIGS = Path(__file__).resolve().parent / "figures"
 FIGS.mkdir(parents=True, exist_ok=True)
 
 plt.rcParams.update({
+    "pdf.fonttype": 42,
+    "ps.fonttype": 42,
     "font.family": "serif",
     "font.size": 8.0,
     "axes.labelsize": 8.0,
