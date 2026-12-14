@@ -1,0 +1,24 @@
+{
+  "experiment": "ExpC_Sub2B_ToolCalling",
+  "seed": 42,
+  "results": [
+    {
+      "model": "bitnet-b1.58-2b4t",
+      "total_prompts": 100,
+      "strict_raw_pass": 0,
+      "strict_raw_pct": 0.0,
+      "seaf_recovered_pass": 0,
+      "seaf_recovered_pct": 0.0,
+      "exact_arg_match": 0,
+      "exact_arg_pct": 0.0,
+      "failure_breakdown": {
+        "json_recovery_error": 58,
+        "unknown_tool": 37,
+        "type_mismatch": 5
+      },
+      "mean_latency_ms": 9094.3,
+      "p95_latency_ms": 10507.2,
+      "rss_mb": 23.73
+    }
+  ]
+}

@@ -60,6 +60,8 @@ class BitNetBackend:
             "-c", str(self.ctx_size),
             "-n", str(self.n_predict),
             "-ngl", "0",
+            "-st",
+            "--simple-io",
             "--no-display-prompt",
         ]
 

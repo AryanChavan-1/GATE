@@ -1,0 +1,34 @@
+{
+  "experiment": "ExpC_Sub2B_ToolCalling",
+  "seed": 42,
+  "results": [
+    {
+      "model": "qwen2.5:0.5b",
+      "total_prompts": 100,
+      "strict_raw_pass": 0,
+      "strict_raw_pct": 0.0,
+      "seaf_recovered_pass": 100,
+      "seaf_recovered_pct": 100.0,
+      "exact_arg_match": 100,
+      "exact_arg_pct": 100.0,
+      "failure_breakdown": {},
+      "mean_latency_ms": 1548.17,
+      "p95_latency_ms": 1857.86,
+      "rss_mb": 28.98
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "total_prompts": 100,
+      "strict_raw_pass": 2,
+      "strict_raw_pct": 2.0,
+      "seaf_recovered_pass": 100,
+      "seaf_recovered_pct": 100.0,
+      "exact_arg_match": 100,
+      "exact_arg_pct": 100.0,
+      "failure_breakdown": {},
+      "mean_latency_ms": 3387.74,
+      "p95_latency_ms": 4138.03,
+      "rss_mb": 32.55
+    }
+  ]
+}

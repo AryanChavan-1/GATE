@@ -1,0 +1,73 @@
+{
+  "experiment": "ExpA_Headless_SEAF_Overhead",
+  "host_tag": "arm64_qemu_termux_sim",
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-aarch64-with",
+  "arch": "aarch64",
+  "telemetry_before": {
+    "ram_total_mb": 7785.1,
+    "ram_available_mb": 6743.4,
+    "ram_used_mb": 1041.7,
+    "ram_percent": 13.4,
+    "cpu_percent": 0.0,
+    "process_rss_mb": 47.88,
+    "gpu_used_mb": 0.0,
+    "gpu_total_mb": 0.0,
+    "gpu_percent": 0.0,
+    "gpu_source": "disabled-mobile-gpu",
+    "under_pressure": false,
+    "telemetry_source": "proc_meminfo",
+    "arch": "aarch64",
+    "is_android": true,
+    "npu_backend": "none",
+    "timestamp": 1797163477.2593427
+  },
+  "telemetry_after": {
+    "ram_total_mb": 7785.1,
+    "ram_available_mb": 6838.1,
+    "ram_used_mb": 947.0,
+    "ram_percent": 12.2,
+    "cpu_percent": 0.0,
+    "process_rss_mb": 49.64,
+    "gpu_used_mb": 0.0,
+    "gpu_total_mb": 0.0,
+    "gpu_percent": 0.0,
+    "gpu_source": "disabled-mobile-gpu",
+    "under_pressure": false,
+    "telemetry_source": "proc_meminfo",
+    "arch": "aarch64",
+    "is_android": true,
+    "npu_backend": "none",
+    "timestamp": 1797163514.6416883
+  },
+  "gateway_1000": {
+    "total_wall_ms": 428.9,
+    "mean_ms": 0.3071,
+    "p95_ms": 0.5715,
+    "p99_ms": 1.2891,
+    "pii_containment_pct": 100.0
+  },
+  "memory_engine": {
+    "write_mean_ms_500": 60.2348,
+    "write_p95_ms_500": 88.6466,
+    "query_mean_ms_100": 46.6227,
+    "query_p95_ms_100": 61.3374,
+    "cross_scope_leakage_count": 0,
+    "markdown_audit_bytes": 32479
+  },
+  "orchestrator_100": {
+    "W1.58A8": {
+      "mean_ms": 8.6311,
+      "p95_ms": 12.928,
+      "vram_peak_mb": 409.6,
+      "quantization_scale": 5.0,
+      "policy_mode": "STANDARD_DECLARATIVE"
+    },
+    "INT4_AUTOROUND": {
+      "mean_ms": 9.2457,
+      "p95_ms": 12.884,
+      "vram_peak_mb": 512.0,
+      "quantization_scale": 4.0,
+      "policy_mode": "STANDARD_DECLARATIVE"
+    }
+  }
+}

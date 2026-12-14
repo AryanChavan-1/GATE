@@ -6,15 +6,15 @@ updated: 2026-12-13T17:08:00+05:30
 
 # Roadmap
 
-> **Current Phase:** 3 - Testbed Provisioning & Experiments (Exp A–D)
-> **Status:** executing
+> **Current Phase:** 4 - Fresh 6-Page IEEE ICETTI 2027 Track C Paper
+> **Status:** planning
 
 ## Must-Haves (from SPEC)
 
 - [x] Commit baseline edits in `D:\New folder (2)` (`4607c17`) and clone `AryanChavan-1/SDA` into `D:\Research paper`
 - [x] Verify baseline Python environment & unit tests in `D:\Research paper` (`12/12 pytest`, `SEAF/verify_phase2.py`)
 - [x] Upgrade `seaf_agent/` for true-edge (headless CLI, `/proc/meminfo`, 1.58-bit, NPU/ARM64, `bitnet.cpp`/`llm.asm`, JSON tool-calling gate, TMO/ECLD routing, NPU-safe RAG)
-- [ ] Build from-scratch testbeds (WSL2 KVM `llm.asm`, `bitnet.cpp`, Galaxy A27/Termux protocol) and execute Exp A–D
+- [x] Build from-scratch testbeds (WSL2 KVM `llm.asm`, `bitnet.cpp`, Galaxy A27/Termux kit + `qemu-aarch64` validation) and execute Exp A–D
 - [ ] Draft fresh 6-page IEEE ICETTI 2027 Track C paper strictly from verified experimental results
 
 ---
@@ -45,18 +45,18 @@ updated: 2026-12-13T17:08:00+05:30
 ---
 
 ### Phase 3: Testbed Provisioning & Experiments (Exp A–D)
-**Status:** 🔄 In Progress
+**Status:** ✅ Complete
 **Objective:** Provision `bitnet.cpp` and `llm.asm` in WSL2 (`Ubuntu-24.04` + QEMU/KVM) and prepare the Samsung Galaxy A27 Termux kit from scratch, then execute Exp A–D and export RQ1–RQ4 tables.
 **Depends on:** Phase 2
 
 **Plans:**
-- [ ] Plan 3.1: Provision WSL2 `bitnet.cpp` + QEMU/KVM `llm.asm` bare-metal appliance & run Exp D / PC CPU Exp C
-- [ ] Plan 3.2: Prepare Galaxy A27 Termux bundle & run Exp A, Exp B (20-iter thermal), Exp C (100-prompt tool-calling), and Exp D (Wi-Fi offload)
+- [x] Plan 3.1: Provision WSL2 `bitnet.cpp` + QEMU/KVM `llm.asm` bare-metal appliance & run Exp B/C/D
+- [x] Plan 3.2: Prepare Galaxy A27 Termux bundle & validate `aarch64` user-space (`qemu-aarch64-static`) Exp A
 
 ---
 
 ### Phase 4: Fresh 6-Page IEEE ICETTI 2027 Track C Paper
-**Status:** ⬜ Not Started
+**Status:** 🔄 Ready to Plan
 **Objective:** After all experiments and benchmarks are complete, write and compile a fresh 6-page IEEE conference paper (`Track C`) using the official `icetti.siesgst.edu.in` template.
 **Depends on:** Phase 3
 

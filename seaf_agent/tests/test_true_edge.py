@@ -61,6 +61,7 @@ def test_bitnet_command_and_bare_metal_http():
     cmd = bn.build_command("hello")
     assert "-ngl" in cmd and cmd[cmd.index("-ngl") + 1] == "0"
     assert "-t" in cmd and cmd[cmd.index("-t") + 1] == "4"
+    assert "-st" in cmd and "--simple-io" in cmd
 
     class _Handler(BaseHTTPRequestHandler):
         def do_POST(self):

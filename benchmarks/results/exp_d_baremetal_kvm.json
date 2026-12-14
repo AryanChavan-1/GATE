@@ -1,0 +1,55 @@
+{
+  "experiment": "ExpD_Collaborative_BareMetal_Offload",
+  "pii_requests_tested": 5,
+  "pii_local_locked_count": 5,
+  "pii_leaks_observed_at_appliance": 0,
+  "tier3_offloads": [
+    {
+      "idx": 1,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 3946.07,
+      "baremetal_wall_ms": 3785.94
+    },
+    {
+      "idx": 2,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 4277.84,
+      "baremetal_wall_ms": 4120.71
+    },
+    {
+      "idx": 3,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 7065.55,
+      "baremetal_wall_ms": 6759.05
+    },
+    {
+      "idx": 4,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 5463.98,
+      "baremetal_wall_ms": 5258.68
+    },
+    {
+      "idx": 5,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 4528.39,
+      "baremetal_wall_ms": 4306.63
+    }
+  ],
+  "mean_e2e_baremetal_ms": 5056.37,
+  "linux_static_elf_asm_llm": {
+    "ok": true,
+    "wall_ms": 2831.92,
+    "output": "Deterministic PII filtering protects distributed 5G edge nodes by ensuring that each node independently processes data, reducing the risk of data exposure and unauthorized access.\n",
+    "stderr": "[asm-llm] prefill: 30 tok in 342.84 ms (87.50 tok/s)\n[asm-llm] decode : 31 tok in 2462.69 ms (12.18 tok/s, threads=8)\n"
+  }
+}

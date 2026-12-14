@@ -1,0 +1,354 @@
+{
+  "experiment": "ExpB_Thermal_Energy_20Iter",
+  "host_tag": "windows_cpu_ollama",
+  "curves": [
+    {
+      "model": "qwen2.5:0.5b-cpu",
+      "quant_profile": "INT4_AUTOROUND",
+      "iterations": 20,
+      "mean_decode_tps": 21.57,
+      "mean_ttft_ms": 278.67,
+      "p95_pipeline_ms": 3473.37,
+      "throughput_degradation_pct": 29.5,
+      "est_energy_mj_per_mtok": 1.59,
+      "assumed_power_w": 28.0,
+      "rss_mb": 33.82,
+      "trace": [
+        {
+          "iter": 1,
+          "pipeline_ms": 1462.698,
+          "ttft_ms": 233.65,
+          "decode_tps": 30.33,
+          "tokens": 35,
+          "wall_ms": 1416.47
+        },
+        {
+          "iter": 2,
+          "pipeline_ms": 1530.468,
+          "ttft_ms": 213.76,
+          "decode_tps": 26.85,
+          "tokens": 33,
+          "wall_ms": 1481.83
+        },
+        {
+          "iter": 3,
+          "pipeline_ms": 1700.721,
+          "ttft_ms": 229.68,
+          "decode_tps": 28.31,
+          "tokens": 38,
+          "wall_ms": 1609.83
+        },
+        {
+          "iter": 4,
+          "pipeline_ms": 2251.251,
+          "ttft_ms": 255.47,
+          "decode_tps": 19.17,
+          "tokens": 33,
+          "wall_ms": 2157.7
+        },
+        {
+          "iter": 5,
+          "pipeline_ms": 3262.284,
+          "ttft_ms": 378.84,
+          "decode_tps": 16.94,
+          "tokens": 46,
+          "wall_ms": 3151.78
+        },
+        {
+          "iter": 6,
+          "pipeline_ms": 2455.038,
+          "ttft_ms": 311.46,
+          "decode_tps": 15.41,
+          "tokens": 31,
+          "wall_ms": 2378.74
+        },
+        {
+          "iter": 7,
+          "pipeline_ms": 1984.139,
+          "ttft_ms": 269.74,
+          "decode_tps": 21.91,
+          "tokens": 35,
+          "wall_ms": 1913.81
+        },
+        {
+          "iter": 8,
+          "pipeline_ms": 2085.774,
+          "ttft_ms": 286.97,
+          "decode_tps": 21.16,
+          "tokens": 35,
+          "wall_ms": 1985.52
+        },
+        {
+          "iter": 9,
+          "pipeline_ms": 3064.362,
+          "ttft_ms": 338.65,
+          "decode_tps": 16.75,
+          "tokens": 43,
+          "wall_ms": 2980.58
+        },
+        {
+          "iter": 10,
+          "pipeline_ms": 1986.975,
+          "ttft_ms": 285.06,
+          "decode_tps": 22.35,
+          "tokens": 35,
+          "wall_ms": 1905.75
+        },
+        {
+          "iter": 11,
+          "pipeline_ms": 2026.656,
+          "ttft_ms": 284.38,
+          "decode_tps": 21.69,
+          "tokens": 35,
+          "wall_ms": 1961.78
+        },
+        {
+          "iter": 12,
+          "pipeline_ms": 1988.234,
+          "ttft_ms": 266.0,
+          "decode_tps": 21.62,
+          "tokens": 35,
+          "wall_ms": 1927.06
+        },
+        {
+          "iter": 13,
+          "pipeline_ms": 1974.962,
+          "ttft_ms": 268.48,
+          "decode_tps": 22.05,
+          "tokens": 35,
+          "wall_ms": 1898.65
+        },
+        {
+          "iter": 14,
+          "pipeline_ms": 2009.216,
+          "ttft_ms": 268.17,
+          "decode_tps": 22.33,
+          "tokens": 36,
+          "wall_ms": 1934.17
+        },
+        {
+          "iter": 15,
+          "pipeline_ms": 2001.388,
+          "ttft_ms": 279.08,
+          "decode_tps": 21.59,
+          "tokens": 35,
+          "wall_ms": 1940.08
+        },
+        {
+          "iter": 16,
+          "pipeline_ms": 1994.858,
+          "ttft_ms": 285.34,
+          "decode_tps": 21.99,
+          "tokens": 35,
+          "wall_ms": 1923.34
+        },
+        {
+          "iter": 17,
+          "pipeline_ms": 2085.777,
+          "ttft_ms": 270.96,
+          "decode_tps": 20.75,
+          "tokens": 35,
+          "wall_ms": 2001.11
+        },
+        {
+          "iter": 18,
+          "pipeline_ms": 2312.249,
+          "ttft_ms": 296.61,
+          "decode_tps": 18.69,
+          "tokens": 35,
+          "wall_ms": 2218.86
+        },
+        {
+          "iter": 19,
+          "pipeline_ms": 3473.374,
+          "ttft_ms": 269.66,
+          "decode_tps": 20.44,
+          "tokens": 63,
+          "wall_ms": 3397.99
+        },
+        {
+          "iter": 20,
+          "pipeline_ms": 2366.798,
+          "ttft_ms": 281.46,
+          "decode_tps": 21.14,
+          "tokens": 41,
+          "wall_ms": 2275.49
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:1.5b-cpu",
+      "quant_profile": "INT4_AUTOROUND",
+      "iterations": 20,
+      "mean_decode_tps": 8.66,
+      "mean_ttft_ms": 502.81,
+      "p95_pipeline_ms": 9160.24,
+      "throughput_degradation_pct": -19.53,
+      "est_energy_mj_per_mtok": 3.6,
+      "assumed_power_w": 28.0,
+      "rss_mb": 33.77,
+      "trace": [
+        {
+          "iter": 1,
+          "pipeline_ms": 6505.659,
+          "ttft_ms": 445.98,
+          "decode_tps": 8.0,
+          "tokens": 47,
+          "wall_ms": 6373.23
+        },
+        {
+          "iter": 2,
+          "pipeline_ms": 9160.243,
+          "ttft_ms": 515.49,
+          "decode_tps": 8.06,
+          "tokens": 64,
+          "wall_ms": 8514.38
+        },
+        {
+          "iter": 3,
+          "pipeline_ms": 6984.278,
+          "ttft_ms": 630.57,
+          "decode_tps": 7.95,
+          "tokens": 49,
+          "wall_ms": 6855.48
+        },
+        {
+          "iter": 4,
+          "pipeline_ms": 5226.086,
+          "ttft_ms": 573.68,
+          "decode_tps": 8.51,
+          "tokens": 38,
+          "wall_ms": 5133.41
+        },
+        {
+          "iter": 5,
+          "pipeline_ms": 7516.535,
+          "ttft_ms": 496.99,
+          "decode_tps": 9.28,
+          "tokens": 64,
+          "wall_ms": 7447.88
+        },
+        {
+          "iter": 6,
+          "pipeline_ms": 7404.864,
+          "ttft_ms": 446.46,
+          "decode_tps": 9.35,
+          "tokens": 64,
+          "wall_ms": 7339.61
+        },
+        {
+          "iter": 7,
+          "pipeline_ms": 4792.693,
+          "ttft_ms": 444.5,
+          "decode_tps": 9.45,
+          "tokens": 40,
+          "wall_ms": 4728.58
+        },
+        {
+          "iter": 8,
+          "pipeline_ms": 5232.71,
+          "ttft_ms": 452.17,
+          "decode_tps": 9.2,
+          "tokens": 43,
+          "wall_ms": 5169.98
+        },
+        {
+          "iter": 9,
+          "pipeline_ms": 8105.812,
+          "ttft_ms": 468.74,
+          "decode_tps": 7.48,
+          "tokens": 56,
+          "wall_ms": 8002.91
+        },
+        {
+          "iter": 10,
+          "pipeline_ms": 5965.895,
+          "ttft_ms": 537.29,
+          "decode_tps": 8.19,
+          "tokens": 40,
+          "wall_ms": 5617.94
+        },
+        {
+          "iter": 11,
+          "pipeline_ms": 4969.217,
+          "ttft_ms": 492.82,
+          "decode_tps": 8.07,
+          "tokens": 33,
+          "wall_ms": 4662.1
+        },
+        {
+          "iter": 12,
+          "pipeline_ms": 6902.965,
+          "ttft_ms": 547.18,
+          "decode_tps": 7.93,
+          "tokens": 49,
+          "wall_ms": 6786.67
+        },
+        {
+          "iter": 13,
+          "pipeline_ms": 4659.437,
+          "ttft_ms": 631.63,
+          "decode_tps": 8.38,
+          "tokens": 31,
+          "wall_ms": 4519.9
+        },
+        {
+          "iter": 14,
+          "pipeline_ms": 5000.286,
+          "ttft_ms": 447.12,
+          "decode_tps": 8.57,
+          "tokens": 38,
+          "wall_ms": 4930.65
+        },
+        {
+          "iter": 15,
+          "pipeline_ms": 6378.478,
+          "ttft_ms": 489.36,
+          "decode_tps": 8.53,
+          "tokens": 49,
+          "wall_ms": 6287.78
+        },
+        {
+          "iter": 16,
+          "pipeline_ms": 7249.485,
+          "ttft_ms": 494.05,
+          "decode_tps": 8.59,
+          "tokens": 57,
+          "wall_ms": 7178.79
+        },
+        {
+          "iter": 17,
+          "pipeline_ms": 4427.904,
+          "ttft_ms": 529.37,
+          "decode_tps": 8.93,
+          "tokens": 33,
+          "wall_ms": 4343.49
+        },
+        {
+          "iter": 18,
+          "pipeline_ms": 5794.461,
+          "ttft_ms": 489.06,
+          "decode_tps": 9.44,
+          "tokens": 49,
+          "wall_ms": 5735.08
+        },
+        {
+          "iter": 19,
+          "pipeline_ms": 5720.116,
+          "ttft_ms": 430.02,
+          "decode_tps": 9.46,
+          "tokens": 49,
+          "wall_ms": 5660.62
+        },
+        {
+          "iter": 20,
+          "pipeline_ms": 4501.213,
+          "ttft_ms": 493.75,
+          "decode_tps": 9.8,
+          "tokens": 38,
+          "wall_ms": 4439.36
+        }
+      ]
+    }
+  ]
+}

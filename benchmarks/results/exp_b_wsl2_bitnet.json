@@ -1,0 +1,180 @@
+{
+  "experiment": "ExpB_Thermal_Energy_20Iter",
+  "host_tag": "wsl2_bitnet",
+  "curves": [
+    {
+      "model": "bitnet-b1.58-2b4t",
+      "quant_profile": "W1.58A8",
+      "iterations": 20,
+      "mean_decode_tps": 10.36,
+      "mean_ttft_ms": 485.38,
+      "p95_pipeline_ms": 21063.94,
+      "throughput_degradation_pct": -26.28,
+      "est_energy_mj_per_mtok": 3.17,
+      "assumed_power_w": 28.0,
+      "rss_mb": 25.5,
+      "trace": [
+        {
+          "iter": 1,
+          "pipeline_ms": 7221.556,
+          "ttft_ms": 608.25,
+          "decode_tps": 9.72,
+          "tokens": 64,
+          "wall_ms": 7202.72
+        },
+        {
+          "iter": 2,
+          "pipeline_ms": 7001.72,
+          "ttft_ms": 541.37,
+          "decode_tps": 9.95,
+          "tokens": 64,
+          "wall_ms": 6981.52
+        },
+        {
+          "iter": 3,
+          "pipeline_ms": 8995.546,
+          "ttft_ms": 553.08,
+          "decode_tps": 7.61,
+          "tokens": 64,
+          "wall_ms": 8974.46
+        },
+        {
+          "iter": 4,
+          "pipeline_ms": 21063.936,
+          "ttft_ms": 576.19,
+          "decode_tps": 3.13,
+          "tokens": 64,
+          "wall_ms": 21044.38
+        },
+        {
+          "iter": 5,
+          "pipeline_ms": 6164.007,
+          "ttft_ms": 463.34,
+          "decode_tps": 11.29,
+          "tokens": 64,
+          "wall_ms": 6143.16
+        },
+        {
+          "iter": 6,
+          "pipeline_ms": 6836.007,
+          "ttft_ms": 530.82,
+          "decode_tps": 10.2,
+          "tokens": 64,
+          "wall_ms": 6819.42
+        },
+        {
+          "iter": 7,
+          "pipeline_ms": 7579.136,
+          "ttft_ms": 417.97,
+          "decode_tps": 9.24,
+          "tokens": 64,
+          "wall_ms": 7359.87
+        },
+        {
+          "iter": 8,
+          "pipeline_ms": 5757.992,
+          "ttft_ms": 432.51,
+          "decode_tps": 12.08,
+          "tokens": 64,
+          "wall_ms": 5742.08
+        },
+        {
+          "iter": 9,
+          "pipeline_ms": 5677.335,
+          "ttft_ms": 460.04,
+          "decode_tps": 12.35,
+          "tokens": 64,
+          "wall_ms": 5653.28
+        },
+        {
+          "iter": 10,
+          "pipeline_ms": 6722.762,
+          "ttft_ms": 460.69,
+          "decode_tps": 10.27,
+          "tokens": 64,
+          "wall_ms": 6700.62
+        },
+        {
+          "iter": 11,
+          "pipeline_ms": 7024.868,
+          "ttft_ms": 493.39,
+          "decode_tps": 9.85,
+          "tokens": 64,
+          "wall_ms": 7006.46
+        },
+        {
+          "iter": 12,
+          "pipeline_ms": 6087.007,
+          "ttft_ms": 466.35,
+          "decode_tps": 11.45,
+          "tokens": 64,
+          "wall_ms": 6070.89
+        },
+        {
+          "iter": 13,
+          "pipeline_ms": 6130.563,
+          "ttft_ms": 474.77,
+          "decode_tps": 11.37,
+          "tokens": 64,
+          "wall_ms": 6114.0
+        },
+        {
+          "iter": 14,
+          "pipeline_ms": 6361.409,
+          "ttft_ms": 480.17,
+          "decode_tps": 10.93,
+          "tokens": 64,
+          "wall_ms": 6345.0
+        },
+        {
+          "iter": 15,
+          "pipeline_ms": 6214.793,
+          "ttft_ms": 459.25,
+          "decode_tps": 11.18,
+          "tokens": 64,
+          "wall_ms": 6193.89
+        },
+        {
+          "iter": 16,
+          "pipeline_ms": 6296.489,
+          "ttft_ms": 453.34,
+          "decode_tps": 11.02,
+          "tokens": 64,
+          "wall_ms": 6273.97
+        },
+        {
+          "iter": 17,
+          "pipeline_ms": 6510.487,
+          "ttft_ms": 495.23,
+          "decode_tps": 11.05,
+          "tokens": 64,
+          "wall_ms": 6299.46
+        },
+        {
+          "iter": 18,
+          "pipeline_ms": 6152.872,
+          "ttft_ms": 479.15,
+          "decode_tps": 11.34,
+          "tokens": 64,
+          "wall_ms": 6134.56
+        },
+        {
+          "iter": 19,
+          "pipeline_ms": 5900.323,
+          "ttft_ms": 402.16,
+          "decode_tps": 11.71,
+          "tokens": 64,
+          "wall_ms": 5880.03
+        },
+        {
+          "iter": 20,
+          "pipeline_ms": 6103.767,
+          "ttft_ms": 459.53,
+          "decode_tps": 11.4,
+          "tokens": 64,
+          "wall_ms": 6086.98
+        }
+      ]
+    }
+  ]
+}
