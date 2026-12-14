@@ -110,25 +110,40 @@ def run_bitnet_cpu_step(cli_path: str, model_path: str, prompt: str, threads: in
     }
 
 
-def run_bitnet_server_step(server_url: str, prompt: str, n_predict: int = 64) -> dict:
-    payload = {
-        "model": "bitnet-b1.58-2b4t",
-        "messages": [{"role": "user", "content": prompt}],
-        "max_tokens": n_predict,
-        "temperature": 0.0,
-    }
+def run_llama_server_step(server_url: str, prompt: str, n_predict: int = 64, template_mode: str = "chat", model_name: str = "bitnet-b1.58-2b4t") -> dict:
+    base = server_url.rstrip("/")
+    if template_mode == "bitnet_human":
+        payload = {
+            "prompt": f"<|begin_of_text|>Human: {prompt}\n\nBITNETAssistant: ",
+            "n_predict": n_predict,
+            "temperature": 0.0,
+            "stop": ["<|end_of_text|>", "<|eot_id|>", "Human:"],
+        }
+        endpoint = f"{base}/completion"
+    else:
+        payload = {
+            "model": model_name,
+            "messages": [{"role": "user", "content": prompt}],
+            "max_tokens": n_predict,
+            "temperature": 0.0,
+        }
+        endpoint = f"{base}/v1/chat/completions"
+
     req = urllib.request.Request(
-        f"{server_url.rstrip('/')}/v1/chat/completions",
+        endpoint,
         data=json.dumps(payload).encode("utf-8"),
         headers={"Content-Type": "application/json"},
         method="POST",
     )
     t0 = time.perf_counter()
-    with urllib.request.urlopen(req, timeout=120.0) as resp:
+    with urllib.request.urlopen(req, timeout=180.0) as resp:
         data = json.loads(resp.read().decode("utf-8"))
     wall_ms = (time.perf_counter() - t0) * 1000.0
     timings = data.get("timings", {})
-    text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
+    if template_mode == "bitnet_human":
+        text = data.get("content", "")
+    else:
+        text = data.get("choices", [{}])[0].get("message", {}).get("content", "")
     tokens = max(1, int(timings.get("predicted_n") or data.get("usage", {}).get("completion_tokens") or n_predict))
     ttft_ms = float(timings.get("prompt_ms", 0.0))
     decode_tps = float(timings.get("predicted_per_second", 0.0))
@@ -141,6 +156,19 @@ def run_bitnet_server_step(server_url: str, prompt: str, n_predict: int = 64) ->
         "tokens": tokens,
         "wall_ms": round(wall_ms, 2),
     }
+
+
+def run_bitnet_server_step(server_url: str, prompt: str, n_predict: int = 64) -> dict:
+    return run_llama_server_step(server_url, prompt, n_predict=n_predict, template_mode="chat", model_name="bitnet-b1.58-2b4t")
+
+
+def parse_server_spec(spec: str) -> tuple[str, str, str, str]:
+    parts = [p.strip() for p in spec.split("|")]
+    label = parts[0]
+    url = parts[1]
+    quant = parts[2] if len(parts) > 2 and parts[2] else "INT4_Q4_K_M"
+    mode = parts[3] if len(parts) > 3 and parts[3] else "chat"
+    return label, url, quant, mode
 
 
 def run_20_iter_curve(label: str, quant_profile: str, slm_fn, iterations: int = 20, assumed_tdp_w: float = 28.0) -> dict:
@@ -221,10 +249,12 @@ def main():
     ap.add_argument("--bitnet-cli", default="")
     ap.add_argument("--bitnet-model", default="")
     ap.add_argument("--bitnet-server-url", default="")
+    ap.add_argument("--server-models", nargs="*", default=[], help="label|url[|quant|template_mode]")
     ap.add_argument("--bitnet-threads", type=int, default=8)
     ap.add_argument("--power-w", type=float, default=28.0)
     ap.add_argument("--host-tag", default="pc_cpu")
     ap.add_argument("--out-dir", default=str(ROOT / "benchmarks" / "results"))
+    ap.add_argument("--merge", action="store_true", help="Merge curves by model label into existing output JSON")
     args = ap.parse_args()
 
     curves = []
@@ -234,6 +264,17 @@ def main():
                 f"{m}-cpu",
                 "INT4_AUTOROUND",
                 lambda p, model=m: run_ollama_cpu_step(model, p, args.ollama_url, args.n_predict),
+                iterations=args.iterations,
+                assumed_tdp_w=args.power_w,
+            )
+        )
+    for spec in args.server_models:
+        label, url, quant, mode = parse_server_spec(spec)
+        curves.append(
+            run_20_iter_curve(
+                label,
+                quant,
+                lambda p, u=url, md=mode, lb=label: run_llama_server_step(u, p, args.n_predict, template_mode=md, model_name=lb),
                 iterations=args.iterations,
                 assumed_tdp_w=args.power_w,
             )
@@ -262,6 +303,10 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / f"exp_b_{args.host_tag}.json"
+    if args.merge and out_file.exists():
+        existing = json.loads(out_file.read_text(encoding="utf-8")).get("curves", [])
+        new_labels = {c["model"] for c in curves}
+        curves = [c for c in existing if c.get("model") not in new_labels] + curves
     payload = {"experiment": "ExpB_Thermal_Energy_20Iter", "host_tag": args.host_tag, "curves": curves}
     out_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"[Exp B] Saved {out_file}")

@@ -196,15 +196,30 @@ def main():
     ap.add_argument("--bitnet-cli", default="")
     ap.add_argument("--bitnet-model", default="")
     ap.add_argument("--bitnet-server-url", default="")
+    ap.add_argument("--server-models", nargs="*", default=[], help="label|url[|template_mode]")
     ap.add_argument("--bitnet-threads", type=int, default=8)
     ap.add_argument("--host-tag", default="pc_cpu")
     ap.add_argument("--out-dir", default=str(ROOT / "benchmarks" / "results"))
+    ap.add_argument("--merge", action="store_true", help="Merge results by model label into existing output JSON")
     args = ap.parse_args()
 
     prompts = generate_prompts(seed=args.seed, per_tool=args.per_tool)
     results = []
     for m in args.ollama_models:
         results.append(evaluate_model(m, lambda p, model=m: query_ollama(model, p, args.ollama_url), prompts))
+
+    for spec in args.server_models:
+        parts = [p.strip() for p in spec.split("|")]
+        label = parts[0]
+        url = parts[1]
+        mode = parts[2] if len(parts) > 2 and parts[2] else "chat"
+        results.append(
+            evaluate_model(
+                label,
+                lambda p, u=url, md=mode: query_bitnet_server(u, p, template_mode=md),
+                prompts,
+            )
+        )
 
     if args.bitnet_server_url:
         results.append(
@@ -226,6 +241,10 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / f"exp_c_{args.host_tag}.json"
+    if args.merge and out_file.exists():
+        existing = json.loads(out_file.read_text(encoding="utf-8")).get("results", [])
+        new_labels = {r["model"] for r in results}
+        results = [r for r in existing if r.get("model") not in new_labels] + results
     payload = {"experiment": "ExpC_Sub2B_ToolCalling", "seed": args.seed, "results": results}
     out_file.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"[Exp C] Saved {out_file}")

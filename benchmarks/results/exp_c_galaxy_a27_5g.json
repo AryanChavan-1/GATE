@@ -1,0 +1,52 @@
+{
+  "experiment": "ExpC_Sub2B_ToolCalling",
+  "seed": 42,
+  "results": [
+    {
+      "model": "qwen2.5:0.5b",
+      "total_prompts": 100,
+      "strict_raw_pass": 2,
+      "strict_raw_pct": 2.0,
+      "seaf_recovered_pass": 100,
+      "seaf_recovered_pct": 100.0,
+      "exact_arg_match": 100,
+      "exact_arg_pct": 100.0,
+      "failure_breakdown": {},
+      "mean_latency_ms": 1241.12,
+      "p95_latency_ms": 1580.41,
+      "rss_mb": 27.2
+    },
+    {
+      "model": "qwen2.5:1.5b",
+      "total_prompts": 100,
+      "strict_raw_pass": 28,
+      "strict_raw_pct": 28.0,
+      "seaf_recovered_pass": 100,
+      "seaf_recovered_pct": 100.0,
+      "exact_arg_match": 100,
+      "exact_arg_pct": 100.0,
+      "failure_breakdown": {},
+      "mean_latency_ms": 2202.06,
+      "p95_latency_ms": 2805.75,
+      "rss_mb": 26.79
+    },
+    {
+      "model": "bitnet-b1.58-2b4t",
+      "total_prompts": 100,
+      "strict_raw_pass": 0,
+      "strict_raw_pct": 0.0,
+      "seaf_recovered_pass": 0,
+      "seaf_recovered_pct": 0.0,
+      "exact_arg_match": 0,
+      "exact_arg_pct": 0.0,
+      "failure_breakdown": {
+        "json_recovery_error": 67,
+        "unknown_tool": 28,
+        "type_mismatch": 5
+      },
+      "mean_latency_ms": 9615.56,
+      "p95_latency_ms": 12252.62,
+      "rss_mb": 8.67
+    }
+  ]
+}

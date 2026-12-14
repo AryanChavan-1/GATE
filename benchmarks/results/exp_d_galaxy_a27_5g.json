@@ -1,0 +1,32 @@
+{
+  "experiment": "ExpD_Phone_GalaxyA27_To_BareMetal_KVM",
+  "device": "SM-A276B",
+  "pii_tested": 5,
+  "pii_local_locked": 5,
+  "offloads": [
+    {
+      "idx": 1,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 5072.72,
+      "reply_preview": "resent\n[test] prefill: 29 tok, 203.22 tok/s\n[test] decode : 33 tok, 19.98 tok/s, cores=8\n[test] FAIL: decoded exactly max_tokens=256 tokens (got 33)\n[test] elapsed=4.9s qemu_exit=0\n[test] RESULT: FAIL"
+    },
+    {
+      "idx": 2,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 2769.31,
+      "reply_preview": "resent\n[test] prefill: 33 tok, 184.44 tok/s\n[test] decode : 30 tok, 22.48 tok/s, cores=8\n[test] FAIL: decoded exactly max_tokens=256 tokens (got 30)\n[test] elapsed=2.7s qemu_exit=0\n[test] RESULT: FAIL"
+    },
+    {
+      "idx": 3,
+      "destination": "BARE_METAL_APPLIANCE",
+      "backend": "bare-metal-appliance",
+      "status": "SUCCESS",
+      "e2e_ms": 2770.92,
+      "reply_preview": "resent\n[test] prefill: 24 tok, 206.17 tok/s\n[test] decode : 30 tok, 21.29 tok/s, cores=8\n[test] FAIL: decoded exactly max_tokens=256 tokens (got 30)\n[test] elapsed=2.7s qemu_exit=0\n[test] RESULT: FAIL"
+    }
+  ]
+}

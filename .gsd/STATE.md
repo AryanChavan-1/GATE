@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14T17:34:00+05:30
+updated: 2026-12-15T00:50:00+05:30
 ---
 
 # Project State
@@ -7,19 +7,18 @@ updated: 2026-12-14T17:34:00+05:30
 ## Current Position
 
 **Milestone:** ICETTI-2027-Track-C
-**Phase:** 4 - Complete (Verified)
+**Phase:** 4 - Complete + Live Galaxy A27 5G (`SM-A276B`) Hardware Benchmarks Verified
 **Status:** complete
-**Plan:** Plan 4.1 complete — `paper/SEAF_ICETTI2027.pdf` compiled & verified (5 pages <= 6-page limit)
+**Plan:** Plan 4.1 complete (`paper/SEAF_ICETTI2027.pdf` 5 pages preserved unchanged per user instruction) + full live Exp A–D completed on Samsung Galaxy A27 5G (`SM-A276B`, Android 17, `aarch64`, Termux + USB ADB Reverse)
 
 ## Last Action
 
-Generated publication figures (`paper/figures/fig_exp_b_thermal.pdf`, `paper/figures/fig_exp_c_tool_calling.pdf`), drafted `paper/SEAF_ICETTI2027.tex` and `paper/references.bib` (16 citations, single author Aryan S. Chavan, `IEEEtran` conference format), compiled `paper/SEAF_ICETTI2027.pdf` via TeX Live 2023 (`pdflatex` + `bibtex`), and visually verified all 5 pages.
+Completed full live Exp A–D benchmarks on physical Samsung Galaxy A27 5G (`SM-A276B`, `4× Cortex-A78` + `4× Cortex-A55`, `7.18 GiB` RAM, `-t 4 -ngl 0`, `--power-w 5.0`), patched ARM64 `bitnet.cpp` (`I2_S` NEON `vdotq_s32` DotProd kernel + `ACT_PARALLEL` GEMM fix + 128,256-vocab LLaMA-3 pre-tokenizer), saved `exp_{a,b,c,d}_galaxy_a27_5g.json` under `benchmarks/results/`, and updated `benchmarks/results/SUMMARY_RQ1_RQ4.md` without modifying `paper/SEAF_ICETTI2027.tex` or `paper/SEAF_ICETTI2027.pdf`.
 
 ## Next Steps
 
-1. Optional: Run `bash benchmarks/termux_kit/setup_and_run_termux.sh` on a physical Samsung Galaxy A27 when available and append physical phone metrics if desired.
-2. When `https://icetti.siesgst.edu.in/` goes live (submissions open Nov 20, 2026; deadline Jan 15, 2027), double-check any conference-specific copyright footer and submit `paper/SEAF_ICETTI2027.pdf` via CMT.
-3. Push `feat/icetti-2027-true-edge` to `origin` when ready.
+1. When `https://icetti.siesgst.edu.in/` goes live (submissions open Nov 20, 2026; deadline Jan 15, 2027), double-check any conference-specific copyright footer and submit `paper/SEAF_ICETTI2027.pdf` via CMT.
+2. Push `feat/icetti-2027-true-edge` to `origin` when ready.
 
 ## Active Decisions
 
@@ -29,7 +28,8 @@ Generated publication figures (`paper/figures/fig_exp_b_thermal.pdf`, `paper/fig
 | Working workspace | `D:\Research paper` on branch `feat/icetti-2027-true-edge` | 2026-12-13 | All phases |
 | WSL2 testbeds | Built in `/root/seaf-edge/` (`llm.asm`, `BitNet`, `arm64-rootfs`) | 2026-12-13 | Phase 3 |
 | BitNet server mode | `llama-server` warm HTTP for Exp B/C + `-st --simple-io` in `BitNetBackend` | 2026-12-14 | Phase 3 |
-| Galaxy A27 staging | Termux kit ready for optional phone run; proceed to Phase 4 after BitNet | 2026-12-14 | Phase 3–4 |
+| Galaxy A27 5G benchmarks | Full Exp A–D via Termux + ARM64 `llama.cpp`/`bitnet.cpp` (`-t 4 -ngl 0`, `5.0 W`) + `adb reverse :8080` to WSL2 `llm.asm` | 2026-12-14 | Results |
+| Paper preservation | Leave `paper/SEAF_ICETTI2027.tex` and `paper/SEAF_ICETTI2027.pdf` unchanged; store phone metrics in `benchmarks/results/` | 2026-12-14 | Phase 4 |
 | Phase 3 commit scope | Commit only `seaf_agent/`, `benchmarks/`, and `.gsd/` updates | 2026-12-14 | Phase 3 |
 | Paper compiler | TeX Live (`pdflatex`/`IEEEtran`) in WSL2 (`5` pages verified) | 2026-12-14 | Phase 4 |
 | Paper author | Single author: **Aryan S. Chavan** (`Universal Skilltech University, Vasai, Mumbai`) | 2026-12-14 | Phase 4 |
