@@ -8,7 +8,9 @@
 \usepackage{xcolor}
 \usepackage{booktabs}
 \usepackage{array}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{url}
+\def\UrlBreaks{\do\/\do-\do\_\do\?}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 
@@ -24,7 +26,7 @@ Repository: \url{https://github.com/AryanChavan-1/SDA}}}
 \maketitle
 
 \begin{abstract}
-Multi-agent software and enterprise workflows routinely fail at the constrained industrial edge: co-located LLM supervisors exhaust limited memory, naive cloud offloading leaks personally identifiable information (PII), black-box vector stores defeat MLOps auditability, and consumer 6\,GB GPU benchmarks overlook mobile thermal throttling and sub-2B tool-calling fragility. We present the upgraded Sovereign-Edge Agentic Framework (\textbf{SEAF-SDA}), a headless, privacy-invariant multi-tier architecture spanning CPU-only edge nodes, neural processing units (NPUs), and bare-metal x86-64 inference appliances. SEAF-SDA unifies: (1)~a deterministic sub-millisecond PII gateway enforcing zero cloud leakage and downstream TMO/ECLD-style cost routing; (2)~a declarative orchestrator supporting native 1.58-bit (\texttt{W1.58A8}) and \texttt{INT4} scaling, stdlib \texttt{/proc/meminfo} fallback, Android GPU-offload protection (\texttt{-ngl 0}), and NPU-safe RAG ordering; (3)~SQLite WAL scope-chained memory with synchronous Git-versionable Markdown export; and (4)~a deterministic JSON recovery and strict schema gate ahead of AST sandboxing. Across Windows, WSL2 Linux, and \texttt{aarch64} user-space emulation, headless SEAF-SDA maintains 24.46--31.54\,MB native RSS, 0.0116--0.0149\,ms gateway routing with 100\% PII containment, and 0\% cross-scope memory leakage. Over 100 controlled MCP tool-calling prompts, our deterministic gate lifts \texttt{Qwen2.5-0.5B} and \texttt{Qwen2.5-1.5B} from 0\% and 2\% raw validity to 100\% schema-exact execution while safely rejecting 100/100 malformed proposals from \texttt{BitNet b1.58 2B4T} (\texttt{58} syntax, \texttt{37} unknown-tool, \texttt{5} type errors). Finally, live Tier-3 offloading from the gateway to a 68\,KB pure-assembly bare-metal OS (\texttt{llm.asm}) under QEMU/KVM achieves 107.78\,tok/s prefill, 15.17\,tok/s decode, 375.90\,ms kernel boot, and 0 PII leaks.
+Multi-agent software and enterprise workflows routinely fail at the constrained industrial edge: co-located LLM supervisors exhaust limited memory, naive cloud offloading leaks personally identifiable information (PII), black-box vector stores defeat MLOps auditability, and consumer 6\,GB GPU benchmarks overlook mobile thermal throttling, heterogeneous big.LITTLE core stalls, and sub-2B tool-calling fragility. We present the upgraded Sovereign-Edge Agentic Framework (\textbf{SEAF-SDA}), a headless, privacy-invariant multi-tier architecture spanning CPU-only smartphones, neural processing units (NPUs), and bare-metal x86-64 inference appliances. SEAF-SDA unifies: (1)~a deterministic sub-millisecond PII gateway enforcing zero cloud leakage and downstream TMO/ECLD-style cost routing; (2)~a declarative orchestrator supporting native 1.58-bit (\texttt{W1.58A8}) and \texttt{INT4} scaling, stdlib \texttt{/proc/meminfo} fallback, Android GPU-offload protection (\texttt{-ngl 0}), and NPU-safe RAG ordering; (3)~SQLite WAL scope-chained memory with synchronous Git-versionable Markdown export; and (4)~a deterministic JSON recovery and strict schema gate ahead of AST sandboxing. Across Windows, WSL2 Linux, \texttt{aarch64} emulation, and a physical Samsung Galaxy A27~5G (\texttt{SM-A276B}, Android~17), headless SEAF-SDA maintains 24.46--31.54\,MB native RSS (28.15\,MB on phone), 0.0116--0.0149\,ms gateway routing with 100\% PII containment, and 0\% cross-scope leakage. Fixing upstream \texttt{bitnet.cpp} ARM64 \texttt{I2\_S} kernel defects with NEON DotProd (\texttt{vdotq\_s32}) and pinning threads to 4 Cortex-A78 performance cores (\texttt{-t 4}) unlocks 39.42\,tok/s (\texttt{Qwen2.5-0.5B}), 15.61\,tok/s (\texttt{Qwen2.5-1.5B}), and 10.22\,tok/s (\texttt{BitNet b1.58 2B4T}) CPU-only on-device. Over 100 controlled MCP prompts, SEAF's deterministic gate lifts \texttt{Qwen2.5-0.5B/1.5B} from 0\%--2\% (PC) and 2\%--28\% (phone) raw validity to 100\% schema-exact execution while safely rejecting 100/100 malformed \texttt{BitNet} proposals. Live Tier-3 offloading from both WSL2 and the Galaxy A27~5G (via USB ADB reverse) to a 68\,KB bare-metal kernel (\texttt{llm.asm}) achieves 100\% offload success and 0 PII leaks.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -46,7 +48,7 @@ To overcome these barriers, we transform SEAF-SDA into a multi-tier true-edge ar
     \item \textbf{Headless True-Edge Core:} We decouple the GUI and heavy framework imports from core SEAF modules, add stdlib \texttt{/proc/meminfo} telemetry fallback, native 1.58-bit (\texttt{W1.58A8}) memory scaling, Android \texttt{-ngl 0} GPU protection, and NPU-safe RAG chunking/loading.
     \item \textbf{Deterministic Sub-2B Supervisory Gate:} We implement a fence-stripping, balanced-brace JSON extractor and strict schema validator ahead of AST bloat/import whitelisting and sandbox execution.
     \item \textbf{PII-Gated Bare-Metal \& BitNet Connectors:} We integrate \texttt{bitnet.cpp} CPU inference and an OpenAI-compatible HTTP client targeting bare-metal x86-64 appliances (\texttt{llm.asm}~\cite{alesha2026llmasm} / \texttt{ModelOS}~\cite{modelos2026}), governed by a TMO/ECLD-style cost scorer positioned strictly downstream of PII sanitization.
-    \item \textbf{Cross-Tier Empirical Evaluation (RQ1--RQ4):} We execute reproducible benchmarks across Windows x86-64, WSL2 Linux, \texttt{aarch64} user-space emulation, CPU-only \texttt{Qwen2.5} and \texttt{BitNet b1.58 2B4T}, and live QEMU/KVM bare-metal \texttt{llm.asm}.
+    \item \textbf{Cross-Tier Empirical Evaluation (RQ1--RQ4):} We execute reproducible benchmarks across Windows x86-64, WSL2 Linux, \texttt{aarch64} emulation, a physical Samsung Galaxy A27~5G smartphone (\texttt{SM-A276B}), CPU-only \texttt{Qwen2.5} and ARM64-patched \texttt{BitNet b1.58 2B4T}, and live QEMU/KVM bare-metal \texttt{llm.asm}.
 \end{itemize}
 
 \section{Related Work and Threat Model}
@@ -86,7 +88,7 @@ We consider a multi-tier edge deployment processing sensitive enterprise or indu
 ]
 \node[sec] (gw) {\textbf{Pillar 1: PII Gateway}\\Regex Screen ($<0.05$\,ms)\\Invariant 1 + \texttt{SecurityError}};
 \node[box, right=of gw] (orch) {\textbf{Pillar 2: Orchestrator}\\Single-Sample Telemetry\\(\texttt{psutil} / \texttt{/proc/meminfo})};
-\node[box, right=of orch] (edge) {\textbf{Local Edge Runtime}\\\texttt{bitnet.cpp} (\texttt{W1.58A8})\\Ollama CPU (\texttt{-ngl 0})};
+\node[box, right=of orch] (edge) {\textbf{Local Edge Runtime}\\\texttt{bitnet.cpp} (\texttt{W1.58A8})\\Ollama / \texttt{llama.cpp} (\texttt{-ngl 0})};
 \node[sec, right=of edge] (gate) {\textbf{Sub-2B Tool Gate}\\Brace JSON + Schema\\Ponytail AST + Sandbox};
 
 \node[mem, below=0.65cm of orch] (mem) {\textbf{Pillar 3: Scoped Memory}\\SQLite WAL (\texttt{frames.db})\\+ Git Markdown Export};
@@ -131,7 +133,7 @@ We evaluate both the legacy discrete-GPU baseline and our upgraded true-edge imp
 \caption{Hardware and Software Evaluation Testbeds}
 \label{tab:testbeds}
 \footnotesize
-\begin{tabular}{@{}p{2.0cm}p{2.9cm}p{2.9cm}@{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.95cm} @{}}
 \toprule
 \textbf{Testbed} & \textbf{Hardware / Env} & \textbf{Active Runtimes} \\
 \midrule
@@ -139,21 +141,22 @@ RTX 3050 Baseline~\cite{chavan2026seafrepo} & Win11, RTX 3050 6\,GB, 16\,GB RAM 
 Windows CPU Host & Win11, Intel i5-12450H (12T), 16\,GB RAM (92.3\% load) & Python 3.13.3, Ollama CPU (\texttt{num\_gpu=0}) \texttt{0.5B}/\texttt{1.5B} \\
 WSL2 Linux + KVM & Ubuntu 24.04, 7.78\,GB guest RAM, \texttt{/dev/kvm} VT-x & \texttt{bitnet.cpp} (\texttt{I2\_S}), \texttt{llm.asm} 68\,KB OS \& 49\,KB ELF \\
 ARM64 User-Space & \texttt{qemu-aarch64-static}, Alpine 3.20, \texttt{TERMUX\_VERSION} & Python 3.12.13, \texttt{/proc/meminfo}, \texttt{-ngl 0} guard \\
+Galaxy A27 5G (\texttt{SM-A276B}) & Android 17, 4$\times$A78 + 4$\times$A55, 7.18\,GB RAM, Termux & Python 3.14.10, ARM64 \texttt{llama.cpp} \& NEON \texttt{bitnet.cpp} (\texttt{-t 4 -ngl 0}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{itemize}
-    \item \textbf{Exp A (Headless Core Overhead, RQ1--RQ3):} Executes 1,000 mixed Tier 1--3 gateway routes, 500 SQLite WAL + Markdown writes, 100 scope-chain queries, and 100 3-agent \texttt{W1.58A8}/\texttt{INT4} orchestrations across Windows, WSL2 Linux (\texttt{/proc/meminfo}), and \texttt{aarch64} emulation.
-    \item \textbf{Exp B (Sustained 20-Iter CPU Stability, RQ1/RQ4):} Runs 20 consecutive warm iterations (after 1 warmup) of a 3-agent SEAF pipeline using CPU-only \texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B} (Ollama \texttt{num\_gpu=0}), and \texttt{BitNet b1.58 2B4T} (\texttt{bitnet.cpp llama-server}, 8 threads, \texttt{-ngl 0}), reporting mean decode tok/s, TTFT, P95 pipeline latency, throughput degradation, and estimated MJ/Mtok at 28\,W TDP.
-    \item \textbf{Exp C (100-Prompt Sub-2B Tool Calling, RQ4):} Generates 100 deterministic MCP-style tool prompts (5 tools $\times$ 20 prompts, seed 42) across \texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B}, and \texttt{BitNet b1.58 2B4T} (using native \texttt{Human: / BITNETAssistant:} completion after patching \texttt{llama-vocab.cpp} to apply LLaMA-3 pre-tokenization on 128,256-vocab GGUFs), measuring strict raw JSON pass rate vs.\ SEAF recovered schema-exact validity.
-    \item \textbf{Exp D (Bare-Metal KVM Offload, RQ1--RQ2):} Connects \texttt{SEAFHybridGateway} over HTTP (\texttt{:8080}) to a live QEMU/KVM instance booting \texttt{llm.asm} (\texttt{asm-llm-os.elf} with \texttt{Qwen3-0.6B Q8\_0}, 614\,MiB), testing 5 PII-locked prompts and 5 sanitized Tier-3 offloads alongside 3-round \texttt{ci\_bench.py} and 49\,KB Linux ELF \texttt{asm-llm} runs.
+    \item \textbf{Exp A (Headless Core Overhead, RQ1--RQ3):} Executes 1,000 mixed Tier 1--3 gateway routes, 500 SQLite WAL + Markdown writes, 100 scope-chain queries, and 100 3-agent \texttt{W1.58A8}/\texttt{INT4} orchestrations across Windows, WSL2 Linux (\texttt{/proc/meminfo}), \texttt{aarch64} emulation, and the physical Galaxy A27~5G.
+    \item \textbf{Exp B (Sustained 20-Iter CPU Stability, RQ1/RQ4):} Runs 20 consecutive warm iterations (after 1 warmup) of a 3-agent SEAF pipeline using CPU-only \texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B} (Ollama \texttt{num\_gpu=0} at 28\,W TDP on x86; \texttt{llama-server} \texttt{Q4\_K\_M -t 4 -ngl 0} at modeled 5.0\,W SoC TDP on Galaxy A27~5G), and \texttt{BitNet b1.58 2B4T} (\texttt{bitnet.cpp llama-server}), reporting mean decode tok/s, TTFT, P95 pipeline latency, throughput degradation, \texttt{thermal\_zone0} temperature, and estimated MJ/Mtok.
+    \item \textbf{Exp C (100-Prompt Sub-2B Tool Calling, RQ4):} Generates 100 deterministic MCP-style tool prompts (5 tools $\times$ 20 prompts, seed 42) across \texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B}, and \texttt{BitNet b1.58 2B4T} (using \texttt{Human: / BITNETAssistant:} completion after patching \texttt{llama-vocab.cpp} for 128,256-vocab LLaMA-3 pre-tokenization on both platforms, plus ARM64 \texttt{I2\_S} NEON fixes on-device), measuring strict raw JSON vs.\ SEAF recovered schema-exact validity.
+    \item \textbf{Exp D (Bare-Metal KVM Offload, RQ1--RQ2):} Connects \texttt{SEAFHybridGateway} over HTTP (\texttt{:8080})---both locally on WSL2 and from the Galaxy A27~5G over USB \texttt{adb reverse tcp:8080 tcp:8080}---to a live QEMU/KVM instance booting \texttt{llm.asm} (\texttt{asm-llm-os.elf} with \texttt{Qwen3-0.6B Q8\_0}, 614\,MiB), testing 5 PII-locked prompts and 3--5 sanitized Tier-3 offloads alongside 3-round \texttt{ci\_bench.py} and 49\,KB Linux ELF \texttt{asm-llm} runs.
 \end{itemize}
 
 \section{Results and Discussion}
 
 \subsection{RQ1--RQ3: Headless Efficiency, Privacy, and Governance (Exp A)}
-Table~\ref{tab:exp_a} compares the discrete-GPU baseline against our headless true-edge deployments. Removing GUI/LangChain imports reduces native RSS from 46.29\,MB to 31.54\,MB on Windows and \textbf{24.46\,MB} on WSL2 Linux using the stdlib \texttt{/proc/meminfo} fallback. Gateway inspection completes in \textbf{0.0149\,ms} mean (0.0563\,ms P99) on Windows and \textbf{0.0116\,ms} mean (0.0402\,ms P99) on Linux---well under the 5\,ms invariant---with \textbf{100.00\% PII containment} across all 1,000 requests. Even under \texttt{qemu-aarch64-static} instruction translation with \texttt{TERMUX\_VERSION=0.118.0}, gateway latency stays at 0.3071\,ms mean (1.2891\,ms P99) with \textbf{0 cross-scope memory leaks}. Under \texttt{W1.58A8} scaling ($5.0\times$), a 2,048\,MB declared worker compresses to \textbf{409.6\,MB} peak budget (20\% of \texttt{INT4} baseline overhead). Note that Windows orchestrator latency (16.89\,ms) reflects live \texttt{psutil} sampling under 92.3\% host RAM stress, whereas Linux \texttt{/proc/meminfo} completes in 0.131\,ms.
+Table~\ref{tab:exp_a} compares the discrete-GPU baseline against our headless true-edge deployments. Removing GUI/LangChain imports reduces native RSS from 46.29\,MB to 31.54\,MB on Windows, \textbf{24.46\,MB} on WSL2 Linux, and \textbf{28.15\,MB} on the physical Samsung Galaxy A27~5G. Gateway inspection completes in \textbf{0.0149\,ms} mean (Windows), \textbf{0.0116\,ms} (WSL2), and \textbf{0.0131\,ms} (0.0177\,ms P99 on Galaxy A27~5G)---well under the 5\,ms invariant---with \textbf{100.00\% PII containment} across all 1,000 requests and \textbf{0 cross-scope memory leaks}. Notice that \texttt{qemu-aarch64-static} binary translation inflated WAL writes to 60.23\,ms and scope queries to 46.62\,ms, whereas native phone silicon executes WAL writes in 16.23\,ms and scope queries in \textbf{2.72\,ms}. Under \texttt{W1.58A8} scaling ($5.0\times$), a 2,048\,MB declared worker compresses to \textbf{409.6\,MB} peak budget (20\% of \texttt{INT4} overhead) with 0.43\,ms orchestrator overhead on the handset.
 
 \begin{table*}[t]
 \centering
@@ -168,40 +171,46 @@ RTX 3050 Baseline~\cite{chavan2026seafrepo} & \texttt{psutil} & 46.29 & 0.0232 /
 Windows x86-64 (Headless) & \texttt{psutil} & 31.54 & 0.0149 / 0.0563 & 100.00\% & 13.2515 & 4.3324 & 16.8880 & 0 \\
 WSL2 Linux x86-64 & \texttt{/proc/meminfo} & 24.46 & 0.0116 / 0.0402 & 100.00\% & 7.4187 & 1.0379 & 0.1310 & 0 \\
 ARM64 (\texttt{qemu-aarch64} Termux) & \texttt{/proc/meminfo} & 49.64$^*$ & 0.3071 / 1.2891 & 100.00\% & 60.2348 & 46.6227 & 8.6311 & 0 \\
+Galaxy A27 5G (\texttt{SM-A276B}, native) & \texttt{/proc/meminfo} & 28.15 & \textbf{0.0131 / 0.0177} & \textbf{100.00\%} & 16.2277 & 2.7209 & 0.4305 & \textbf{0} \\
 \bottomrule
-\multicolumn{9}{l}{\footnotesize $^*$Includes \texttt{qemu-aarch64-static} user-mode binary translation overhead; native Linux core RSS is 24.46\,MB.}
+\multicolumn{9}{l}{\footnotesize $^*$Includes \texttt{qemu-aarch64-static} user-mode translation overhead; native Linux core RSS is 24.46\,MB and native Galaxy A27~5G RSS is 28.15\,MB.}
 \end{tabular}%
 }
 \end{table*}
 
-\subsection{RQ1/RQ4: Sustained 20-Iteration CPU Stability and Energy (Exp B)}
-Fig.~\ref{fig:exp_b} shows 20 consecutive warm pipeline iterations on CPU-only execution. While \texttt{Qwen2.5-0.5B} reaches 21.57\,tok/s (1.59\,MJ/Mtok), it exhibits a 29.5\% throughput drop from its early peak (30.33\,tok/s down to 21.14\,tok/s). At the practical $\ge$1.5B reasoning tier, \textbf{BitNet b1.58 2B4T} (\texttt{W1.58A8}, 2.4B parameters) sustains \textbf{10.36\,tok/s} mean decode (485.38\,ms TTFT, 3.17\,MJ/Mtok, 25.5\,MB agent RSS)---outperforming \texttt{Qwen2.5-1.5B} (8.66\,tok/s, 502.81\,ms TTFT, 3.60\,MJ/Mtok) by 19.6\% throughput and 11.9\% lower estimated energy with \textbf{zero thermal degradation} ($-26.28\%$ curve change as caches warm).
+\subsection{RQ1/RQ4: Sustained 20-Iteration CPU Stability and ARM64 Hardware Insights (Exp B)}
+Fig.~\ref{fig:exp_b} compares x86 host CPU curves against live Galaxy A27~5G silicon under \texttt{-ngl 0}. On x86, \texttt{BitNet b1.58 2B4T} sustains 10.36\,tok/s (485.38\,ms TTFT, 3.17\,MJ/Mtok at 28\,W), beating \texttt{Qwen2.5-1.5B} (8.66\,tok/s, 3.60\,MJ/Mtok) while \texttt{Qwen2.5-0.5B} experiences a 29.5\% thermal droop (30.33 $\rightarrow$ 21.14\,tok/s). Running directly on the Galaxy A27~5G exposes two critical true-edge systems findings absent from x86 hosts:
+\begin{enumerate}
+    \item \textbf{big.LITTLE Synchronization Barrier Collapse:} Spanning all 8 heterogeneous cores (\texttt{-t 8}) across 4$\times$ Cortex-A78 + 4$\times$ Cortex-A55 stalls barrier synchronization on efficiency cores, collapsing \texttt{Qwen2.5-1.5B} to 0.52\,tok/s and \texttt{BitNet} to 2.81\,tok/s. Pinning inference to 4 performance threads (\texttt{-t 4}) unlocks \textbf{15.61\,tok/s} on \texttt{Qwen2.5-1.5B} (a $\sim$30$\times$ speedup, 364.47\,ms TTFT, $-1.1\%$ degradation) and \textbf{39.42\,tok/s} on \texttt{Qwen2.5-0.5B} (228.07\,ms TTFT, 3.9\% degradation).
+    \item \textbf{Upstream \texttt{bitnet.cpp} ARM64 \texttt{I2\_S} Kernel Repair:} Upstream \texttt{microsoft/BitNet} contains two defects when compiling without AVX2: (i)~its non-AVX2 fallback in \texttt{quants.c} reads 4-element packed strides and subtracts activation sums \texttt{asum} twice against the 128-element \texttt{ggml-model-i2\_s.gguf} layout, and (ii)~the \texttt{ACT\_PARALLEL} branch in \texttt{ggml-cpu-i2s.c} transposes row/column output strides, yielding corrupted \texttt{@} tokens at 1.93\,tok/s. Replacing the fallback with an ARM64 NEON DotProd (\texttt{vdotq\_s32}) kernel aligned to 128-element strides and bypassing \texttt{ACT\_PARALLEL} restores token-for-token parity with AVX2, sustaining \textbf{10.22\,tok/s} mean decode (758.42\,ms TTFT, 28.85\,MB RSS) across 20 iterations with 11.6\% thermal throttling as \texttt{thermal\_zone0} rises from 43.6\,$^\circ$C to 54.8\,$^\circ$C.
+\end{enumerate}
+Because Android SELinux restricts unprivileged battery current sysfs reads, phone energy is modeled at a representative 5.0\,W sustained mobile SoC TDP, yielding \textbf{0.15}, \textbf{0.36}, and \textbf{0.57\,MJ/Mtok} for \texttt{Qwen2.5-0.5B}, \texttt{Qwen2.5-1.5B}, and \texttt{BitNet-2B4T} respectively (compared to 1.59--3.60\,MJ/Mtok at 28\,W on x86). On ARM64 NEON, mature 4-bit \texttt{Q4\_K\_M} kernels (\texttt{Qwen2.5-1.5B}) outperform 1.58-bit \texttt{BitNet-2B4T} by 52.7\% decode speed while keeping peak SoC temperatures cooler (51.4--53.1\,$^\circ$C vs.\ 54.8\,$^\circ$C).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_exp_b_thermal.pdf}
-\caption{Exp B (20 warm pipeline iterations, CPU-only \texttt{-ngl 0}): (a)~sustained decode throughput across iterations; (b)~estimated energy per million tokens (28\,W TDP). \texttt{BitNet b1.58 2B4T} sustains higher throughput and lower energy than \texttt{Qwen2.5-1.5B} with zero degradation.}
+\caption{Exp B (20 warm pipeline iterations, CPU-only \texttt{-ngl 0}): (a)~Galaxy A27~5G sustained decode throughput (\texttt{-t 4}); (b)~mean CPU throughput comparison between the x86 host (28\,W) and Galaxy A27~5G (5\,W modeled TDP).}
 \label{fig:exp_b}
 \end{figure}
 
 \subsection{RQ4: Deterministic Supervisory Control for Sub-2B Tools (Exp C)}
-Fig.~\ref{fig:exp_c} directly validates why unmodified edge SLMs cannot drive tool execution safely. Across 100 controlled MCP prompts:
+Fig.~\ref{fig:exp_c} directly validates why unmodified sub-2B models cannot drive tool execution safely on either desktops or smartphones. Across 100 controlled MCP prompts:
 \begin{itemize}
-    \item \texttt{Qwen2.5-0.5B} achieves \textbf{0.0\%} (0/100) strict raw JSON validity because it wraps outputs in Markdown fences; SEAF's deterministic recovery + schema gate lifts it to \textbf{100.0\%} (100/100 exact argument match, 1,548.17\,ms mean).
-    \item \texttt{Qwen2.5-1.5B} achieves only \textbf{2.0\%} (2/100) strict raw validity, rising to \textbf{100.0\%} (100/100 exact match, 3,387.74\,ms mean) under SEAF recovery.
-    \item \texttt{BitNet b1.58 2B4T} scores \textbf{0.0\%} strict raw and \textbf{0.0\%} schema-valid even after fence stripping: SEAF's gate deterministically intercepts \textbf{58} \texttt{json\_recovery\_error}, \textbf{37} \texttt{unknown\_tool} (e.g., substituting an argument value into the \texttt{"tool"} field), and \textbf{5} \texttt{type\_mismatch} failures before any sandbox execution occurs.
+    \item \texttt{Qwen2.5-0.5B} achieves only \textbf{0.0\%} (0/100, Windows) and \textbf{2.0\%} (2/100, Galaxy A27) strict raw JSON validity due to Markdown fences and framing prose; SEAF's deterministic recovery + schema gate lifts it to \textbf{100.0\%} (100/100 exact argument match) at 1,548.17\,ms (PC) and \textbf{1,241.12\,ms} (phone, 1,580.41\,ms P95).
+    \item \texttt{Qwen2.5-1.5B} scores \textbf{2.0\%} (2/100, PC) and \textbf{28.0\%} (28/100, phone \texttt{llama.cpp}) strict raw validity, rising to \textbf{100.0\%} (100/100 exact match) at 3,387.74\,ms (PC) and \textbf{2,202.06\,ms} (phone, 2,805.75\,ms P95) under SEAF recovery.
+    \item \texttt{BitNet b1.58 2B4T} scores \textbf{0.0\%} strict raw and \textbf{0.0\%} schema-valid on both WSL2 and the Galaxy A27~5G: SEAF deterministically intercepts all 100 malformed proposals before sandbox execution (\textbf{58} / \textbf{67} \texttt{json\_recovery\_error}, \textbf{37} / \textbf{28} \texttt{unknown\_tool}, and \textbf{5} / \textbf{5} \texttt{type\_mismatch} on WSL2 / phone; 9,615.56\,ms mean phone latency).
 \end{itemize}
-This confirms that 1.58-bit efficiency (Exp~B) and instruction-tuned schema adherence (Exp~C) diverge at the 2B scale, requiring SEAF's deterministic schema + AST gate to isolate fallible SLMs from system side effects.
+This confirms that 1.58-bit efficiency (Exp~B) and instruction-tuned schema adherence (Exp~C) diverge at the 2B scale across both x86 and ARM64 architectures, requiring SEAF's deterministic schema + AST gate to isolate fallible SLMs from system side effects.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig_exp_c_tool_calling.pdf}
-\caption{Exp C (100 MCP tool-calling prompts, seed 42): (a)~raw strict JSON validity vs.\ SEAF deterministic recovery + schema gate; (b)~rejection breakdown for \texttt{BitNet b1.58 2B4T} showing all 100 malformed calls intercepted prior to sandbox execution.}
+\caption{Exp C (100 MCP tool-calling prompts, seed 42): (a)~raw strict JSON validity vs.\ SEAF deterministic recovery + schema gate across x86 and Galaxy A27~5G; (b)~rejection taxonomy for \texttt{BitNet b1.58 2B4T} intercepting all 100 malformed calls on both architectures.}
 \label{fig:exp_c}
 \end{figure}
 
 \subsection{RQ1--RQ2: Collaborative Offload to Bare-Metal \texttt{llm.asm} (Exp D)}
-Table~\ref{tab:exp_d} summarizes live gateway offloading to the 68\,KB pure x86-64 Multiboot kernel \texttt{asm-llm-os.elf} running \texttt{Qwen3-0.6B Q8\_0} (614\,MiB) under QEMU/KVM (8 cores). All 5 PII-bearing prompts remained strictly locked to local offline execution, and \textbf{0 PII leaks} were observed at the \texttt{:8080} bare-metal endpoint. All 5 sanitized Tier-3 prompts succeeded end-to-end with a mean cold VM boot-plus-inference latency of \textbf{5,056.37\,ms} (minimum 3,946.07\,ms). In 3-round \texttt{ci\_bench.py} evaluation (64 tokens), bare-metal QEMU/KVM booted in \textbf{375.90\,ms} and delivered \textbf{107.78\,tok/s} median prefill and \textbf{15.17\,tok/s} median decode (15.88\,tok/s peak)---outperforming the 49\,KB Linux static ELF \texttt{asm-llm} (87.50\,tok/s prefill, 12.18\,tok/s decode) by 23.2\% prefill and 24.5\% decode throughput due to eliminated OS scheduling jitter.
+Table~\ref{tab:exp_d} summarizes live gateway offloading to the 68\,KB pure x86-64 Multiboot kernel \texttt{asm-llm-os.elf} running \texttt{Qwen3-0.6B Q8\_0} (614\,MiB) under QEMU/KVM (8 cores). All 5 PII-bearing prompts remained locked locally---both on the WSL2 host and on the physical Galaxy A27~5G---with \textbf{0 PII leaks} observed at \texttt{:8080}. On WSL2, 5/5 sanitized Tier-3 prompts succeeded with a mean cold VM boot-plus-inference latency of \textbf{5,056.37\,ms}; from the Galaxy A27~5G over USB \texttt{adb reverse tcp:8080 tcp:8080}, 3/3 sanitized Tier-3 offloads succeeded end-to-end in \textbf{3,537.65\,ms} mean (5,072.72 / 2,769.31 / 2,770.92\,ms). In 3-round \texttt{ci\_bench.py} (64 tokens), bare-metal QEMU/KVM booted in \textbf{375.90\,ms} and delivered \textbf{107.78\,tok/s} median prefill and \textbf{15.17\,tok/s} median decode (15.88\,tok/s peak)---outperforming the 49\,KB Linux static ELF \texttt{asm-llm} by 23.2\% prefill and 24.5\% decode due to eliminated OS scheduling jitter.
 
 \begin{table}[t]
 \centering
@@ -216,23 +225,33 @@ Binary Size & 68\,KB (\texttt{asm-llm-os.elf}) & 49\,KB (\texttt{asm-llm}) \\
 Kernel Boot Latency & 375.90\,ms & N/A (host Linux) \\
 Median Prefill (tok/s) & \textbf{107.78} & 87.50 \\
 Median Decode (tok/s, 8C) & \textbf{15.17} (15.88 peak) & 12.18 \\
-Tier-3 Offload Success & 5 / 5 (5,056.37\,ms E2E) & 2,831.92\,ms wall \\
+WSL2 Tier-3 Offload & 5 / 5 (5,056.37\,ms E2E) & 2,831.92\,ms wall \\
+Galaxy A27~5G Offload & 3 / 3 (\textbf{3,537.65\,ms} E2E) & N/A (remote x86) \\
 PII Locked / Leaks at \texttt{:8080} & \multicolumn{2}{c}{5 / 5 Locally Locked \;|\; \textbf{0 Leaks}} \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\section{Conclusion and Track C Guidelines}
-We presented the upgraded SEAF-SDA framework, bridging consumer-GPU prototypes and true-edge deployment across 1.58-bit CPUs, ARM64 user-space, and bare-metal x86-64 appliances. Our experiments yield three practical deployment guidelines for IEEE ICETTI Track~C industrial and 4G/5G edge systems:
+\subsection{Representative Track C Deployment Scenarios}
+Ground-truth results from Exp~A--D directly enable three production-viable ICETTI Track~C industrial and 4G/5G edge deployment patterns without requiring cloud GPU subscriptions:
 \begin{enumerate}
-    \item \textbf{Lock PII Locally Outside RL/Cost Routers:} Enforce sub-millisecond deterministic regex screening and pre-flight re-inspection (\texttt{SecurityError}) strictly ahead of any TMO/ECLD latency-energy offloading policy.
-    \item \textbf{Pair 1.58-Bit Stability with Schema-Gated Tool SLMs:} Use \texttt{BitNet b1.58 2B4T} for sustained, thermally stable CPU generation ($10.36$\,tok/s, $3.17$\,MJ/Mtok), but route structured tool calls through schema-verified SLMs (\texttt{Qwen2.5-0.5B/1.5B} + SEAF recovery) with AST whitelisting.
-    \item \textbf{Exploit Bare-Metal LAN Appliances for Sanitized Tier-3:} Offloading sanitized Tier-3 tasks to bare-metal \texttt{llm.asm} nodes eliminates OS scheduling overhead (+24.5\% decode over Linux user-space) while preserving 0\% PII egress.
+    \item \textbf{Zero-Exposure Pre-Flight DLP Proxy:} Embedded ahead of enterprise SaaS or remote LAN inference endpoints, \texttt{SEAFHybridGateway} screens and locks sensitive identifiers in \textbf{0.0131\,ms} on-device (Exp~A/D) with zero cloud exposure.
+    \item \textbf{Offline / Intermittent-Connectivity Structured Action SDK:} Inside field-inspection, logistics, or mobile enterprise apps, a schema-gated \texttt{Qwen2.5-0.5B/1.5B} worker converts natural-language inputs into verified JSON API actions in \textbf{1.24--2.20\,s} completely offline (Exp~C) at zero marginal API cost.
+    \item \textbf{Thermally Bounded Continuous Mobile Execution:} Combining \texttt{-ngl 0} GPU avoidance with \texttt{-t 4} big.LITTLE core affinity sustains 15.6--39.4\,tok/s at 51--53\,$^\circ$C SoC temperatures (Exp~B), reserving LAN bare-metal \texttt{llm.asm} appliances solely for sanitized Tier-3 bursts.
 \end{enumerate}
 
-Future work will execute live hardware runs on a physical Samsung Galaxy A27 via our packaged Termux kit and evaluate Hailo-10H NPU RAG throughput.
+\section{Conclusion and Track C Guidelines}
+We presented the upgraded SEAF-SDA framework, bridging consumer-GPU prototypes and true-edge deployment across x86-64 hosts, a physical Samsung Galaxy A27~5G smartphone, and bare-metal inference appliances. Our experiments yield three practical guidelines for IEEE ICETTI Track~C industrial and 4G/5G edge systems:
+\begin{enumerate}
+    \item \textbf{Lock PII Locally Outside RL/Cost Routers:} Enforce sub-millisecond deterministic regex screening ($0.0131$\,ms on-device) and pre-flight re-inspection (\texttt{SecurityError}) strictly ahead of any TMO/ECLD latency-energy offloading policy.
+    \item \textbf{Pin Heterogeneous ARM64 Threads and Pair Quantized Engines with Schema Gates:} Pin mobile CPU workers to performance cores (\texttt{-t 4 -ngl 0}) to prevent big.LITTLE barrier collapse, use \texttt{Qwen2.5-0.5B/1.5B} under SEAF's deterministic JSON+AST gate for 100\% schema-exact tool calls, and reserve ARM64 DotProd \texttt{BitNet b1.58} ($10.22$\,tok/s) for sustained text synthesis until grammar-constrained decoding is applied.
+    \item \textbf{Exploit Bare-Metal LAN Appliances for Sanitized Tier-3:} Offloading sanitized Tier-3 tasks from either edge gateways or smartphones to bare-metal \texttt{llm.asm} nodes eliminates OS scheduling overhead (+24.5\% decode over Linux user-space) while preserving 0\% PII egress.
+\end{enumerate}
 
+Future work will investigate hardware INA-rail power metering on rooted edge SBCs, GBNF constrained decoding for \texttt{BitNet b1.58}, hybrid SQLite vector indexing, and Hailo-10H NPU RAG throughput.
+
+\IEEEtriggeratref{8}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

@@ -7,13 +7,13 @@ updated: 2026-12-15T00:50:00+05:30
 ## Current Position
 
 **Milestone:** ICETTI-2027-Track-C
-**Phase:** 4 - Complete + Live Galaxy A27 5G (`SM-A276B`) Hardware Benchmarks Verified
+**Phase:** 4 - Complete (Verified with Live Galaxy A27 5G Hardware Data)
 **Status:** complete
-**Plan:** Plan 4.1 complete (`paper/SEAF_ICETTI2027.pdf` 5 pages preserved unchanged per user instruction) + full live Exp A–D completed on Samsung Galaxy A27 5G (`SM-A276B`, Android 17, `aarch64`, Termux + USB ADB Reverse)
+**Plan:** Plan 4.1 updated & verified — `paper/SEAF_ICETTI2027.pdf` compiled in IEEEtran conference format (6 pages <= 6-page ICETTI 2027 limit) incorporating live Samsung Galaxy A27 5G (`SM-A276B`) Exp A–D benchmarks, ARM64 `bitnet.cpp` NEON DotProd + `-t 4` findings, updated vector figures, and Track C deployment scenarios.
 
 ## Last Action
 
-Completed full live Exp A–D benchmarks on physical Samsung Galaxy A27 5G (`SM-A276B`, `4× Cortex-A78` + `4× Cortex-A55`, `7.18 GiB` RAM, `-t 4 -ngl 0`, `--power-w 5.0`), patched ARM64 `bitnet.cpp` (`I2_S` NEON `vdotq_s32` DotProd kernel + `ACT_PARALLEL` GEMM fix + 128,256-vocab LLaMA-3 pre-tokenizer), saved `exp_{a,b,c,d}_galaxy_a27_5g.json` under `benchmarks/results/`, and updated `benchmarks/results/SUMMARY_RQ1_RQ4.md` without modifying `paper/SEAF_ICETTI2027.tex` or `paper/SEAF_ICETTI2027.pdf`.
+Regenerated `paper/figures/fig_exp_b_thermal.pdf` and `paper/figures/fig_exp_c_tool_calling.pdf` via `paper/generate_figures.py` with combined x86 + Galaxy A27 5G results, updated `paper/SEAF_ICETTI2027.tex` cleanly in `IEEEtran` two-column conference format (`\IEEEtriggeratref{8}` balanced last page, `url` hyphen-breaking), compiled `paper/SEAF_ICETTI2027.pdf` (6 pages, 266 KB) via TeX Live 2023 (`pdflatex` + `bibtex`), and visually verified all 6 pages.
 
 ## Next Steps
 
@@ -29,7 +29,7 @@ Completed full live Exp A–D benchmarks on physical Samsung Galaxy A27 5G (`SM-
 | WSL2 testbeds | Built in `/root/seaf-edge/` (`llm.asm`, `BitNet`, `arm64-rootfs`) | 2026-12-13 | Phase 3 |
 | BitNet server mode | `llama-server` warm HTTP for Exp B/C + `-st --simple-io` in `BitNetBackend` | 2026-12-14 | Phase 3 |
 | Galaxy A27 5G benchmarks | Full Exp A–D via Termux + ARM64 `llama.cpp`/`bitnet.cpp` (`-t 4 -ngl 0`, `5.0 W`) + `adb reverse :8080` to WSL2 `llm.asm` | 2026-12-14 | Results |
-| Paper preservation | Leave `paper/SEAF_ICETTI2027.tex` and `paper/SEAF_ICETTI2027.pdf` unchanged; store phone metrics in `benchmarks/results/` | 2026-12-14 | Phase 4 |
+| Paper preservation | Updated `SEAF_ICETTI2027.tex`/`.pdf` (6 pp) with Galaxy A27 5G data + Track C scenarios on user request | 2026-12-15 | Phase 4 |
 | Phase 3 commit scope | Commit only `seaf_agent/`, `benchmarks/`, and `.gsd/` updates | 2026-12-14 | Phase 3 |
 | Paper compiler | TeX Live (`pdflatex`/`IEEEtran`) in WSL2 (`5` pages verified) | 2026-12-14 | Phase 4 |
 | Paper author | Single author: **Aryan S. Chavan** (`Universal Skilltech University, Vasai, Mumbai`) | 2026-12-14 | Phase 4 |
