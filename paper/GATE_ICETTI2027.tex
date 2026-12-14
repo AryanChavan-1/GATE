@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{graphicx}
 \usepackage{textcomp}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{booktabs}
 \usepackage{array}
 \PassOptionsToPackage{hyphens}{url}
@@ -139,17 +139,25 @@ We evaluate both the legacy discrete-GPU baseline and our upgraded true-edge imp
 \caption{Hardware and Software Evaluation Testbeds}
 \label{tab:testbeds}
 \footnotesize
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.95cm} @{}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{1.95cm} >{\raggedright\arraybackslash}p{3.20cm} >{\raggedright\arraybackslash}p{2.95cm} @{}}
 \toprule
 \textbf{Testbed} & \textbf{Hardware / Env} & \textbf{Active Runtimes} \\
 \midrule
-RTX 3050 Baseline~\cite{chavan2026seafrepo} & Win11, RTX 3050 6\,GB, 16\,GB RAM (80--86\% load) & Ollama \texttt{phi4-mini}, \texttt{qwen2.5-coder:7b} \\
-Windows CPU Host & Win11, Intel i5-12450H (12T), 16\,GB RAM (92.3\% load) & Python 3.13.3, Ollama CPU (\texttt{num\_gpu=0}) \texttt{0.5B}/\texttt{1.5B} \\
-WSL2 Linux + KVM & Ubuntu 24.04, 7.78\,GB guest RAM, \texttt{/dev/kvm} VT-x & \texttt{bitnet.cpp} (\texttt{I2\_S}), \texttt{llm.asm} 68\,KB OS \& 49\,KB ELF \\
-ARM64 User-Space & \texttt{qemu-aarch64-static}, Alpine 3.20, \texttt{TERMUX\_VERSION} & Python 3.12.13, \texttt{/proc/meminfo}, \texttt{-ngl 0} guard \\
-Galaxy A27 5G (\texttt{SM-A276B}) & Android 17, 4$\times$A78 + 4$\times$A55, 7.18\,GB RAM, Termux & Python 3.14.10, ARM64 \texttt{llama.cpp} \& NEON \texttt{bitnet.cpp} (\texttt{-t 4 -ngl 0}) \\
-\bottomrule
-\end{tabular}
+\textbf{RTX 3050 Baseline}~\cite{chavan2026seafrepo} & Win11, RTX 3050 6\,GB, 16\,GB RAM (80--86\% load) & Ollama \texttt{phi4-mini}, \texttt{qwen2.5-coder:7b} \\
+\arrayrulecolor{black!25}\midrule[0.35pt]
+\textbf{Windows CPU Host} & Win11, Intel i5-12450H (12T), 16\,GB RAM (92.3\% load) & Python 3.13.3, Ollama CPU (\texttt{num\_gpu=0}) \texttt{0.5B}/\texttt{1.5B} \\
+\midrule[0.35pt]
+\textbf{WSL2 Linux + KVM} & Ubuntu 24.04, 7.78\,GB guest RAM, \texttt{/dev/kvm} VT-x & \texttt{bitnet.cpp} (\texttt{I2\_S}), \texttt{llm.asm} 68\,KB OS \& 49\,KB ELF \\
+\midrule[0.35pt]
+\textbf{ARM64 User-Space} & \texttt{qemu-aarch64-static}, Alpine 3.20, \texttt{TERMUX\_VERSION} & Python 3.12.13, \texttt{/proc/meminfo}, \texttt{-ngl 0} guard \\
+\midrule[0.35pt]
+\textbf{Galaxy A27 5G} (\texttt{SM-A276B}) & Android 17, 4$\times$A78 + 4$\times$A55, 7.18\,GB RAM, Termux & Python 3.14.10, ARM64 \texttt{llama.cpp} \& NEON \texttt{bitnet.cpp} (\texttt{-t 4 -ngl 0}) \\
+\arrayrulecolor{black}\bottomrule
+\end{tabular}%
+}
 \end{table}
 
 \begin{itemize}
