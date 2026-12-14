@@ -117,10 +117,10 @@ def make_exp_c_figure():
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
-    ax1.set_ylim(0, 126)
+    ax1.set_ylim(0, 118)
     ax1.set_ylabel("Valid Tool Calls (%)")
-    ax1.set_title("(a) 100-Prompt MCP Tool-Calling Reliability")
-    ax1.legend(loc="upper right", frameon=True, framealpha=0.95, fontsize=6.5)
+    ax1.set_title("(a) 100-Prompt MCP Tool-Calling Reliability", pad=31)
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2, frameon=True, framealpha=0.95, fontsize=6.1)
 
     fb_pc = pc_rows["bitnet-b1.58-2b4t"]["failure_breakdown"]
     fb_ph = ph_rows["bitnet-b1.58-2b4t"]["failure_breakdown"]
