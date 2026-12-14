@@ -6,8 +6,8 @@ updated: 2026-12-13T17:08:00+05:30
 
 # Roadmap
 
-> **Current Phase:** 4 - Fresh 6-Page IEEE ICETTI 2027 Track C Paper
-> **Status:** planning
+> **Current Phase:** Complete (Ready for CMT Submission)
+> **Status:** verified
 
 ## Must-Haves (from SPEC)
 
@@ -15,7 +15,7 @@ updated: 2026-12-13T17:08:00+05:30
 - [x] Verify baseline Python environment & unit tests in `D:\Research paper` (`12/12 pytest`, `SEAF/verify_phase2.py`)
 - [x] Upgrade `seaf_agent/` for true-edge (headless CLI, `/proc/meminfo`, 1.58-bit, NPU/ARM64, `bitnet.cpp`/`llm.asm`, JSON tool-calling gate, TMO/ECLD routing, NPU-safe RAG)
 - [x] Build from-scratch testbeds (WSL2 KVM `llm.asm`, `bitnet.cpp`, Galaxy A27/Termux kit + `qemu-aarch64` validation) and execute Exp A–D
-- [ ] Draft fresh 6-page IEEE ICETTI 2027 Track C paper strictly from verified experimental results
+- [x] Draft fresh 6-page IEEE ICETTI 2027 Track C paper strictly from verified experimental results
 
 ---
 
@@ -56,9 +56,9 @@ updated: 2026-12-13T17:08:00+05:30
 ---
 
 ### Phase 4: Fresh 6-Page IEEE ICETTI 2027 Track C Paper
-**Status:** 🔄 Ready to Plan
+**Status:** ✅ Complete
 **Objective:** After all experiments and benchmarks are complete, write and compile a fresh 6-page IEEE conference paper (`Track C`) using the official `icetti.siesgst.edu.in` template.
 **Depends on:** Phase 3
 
 **Plans:**
-- [ ] Plan 4.1: Fetch official IEEE template, populate Sections I–VI with verified RQ1–RQ4 tables/plots and 15–20 BibTeX citations, verify `<= 6` pages
+- [x] Plan 4.1: Draft `paper/SEAF_ICETTI2027.tex` + `references.bib` + `generate_figures.py` (`IEEEtran` conference format), compile PDF, verify `5 <= 6` pages and visual layout
