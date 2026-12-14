@@ -1,4 +1,4 @@
-# SEAF-SDA True-Edge Benchmark Summary (RQ1–RQ4)
+# GATE True-Edge Benchmark Summary (RQ1–RQ4)
 
 ## Exp A: Headless SEAF Overhead & Memory Isolation (RQ1–RQ3)
 

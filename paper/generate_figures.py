@@ -107,7 +107,7 @@ def make_exp_c_figure():
     w = 0.25
     b1 = ax1.bar([i - w for i in x], raw_pc, width=w, label="Raw Strict (x86)", color="#9e9e9e", edgecolor="black", linewidth=0.5)
     b2 = ax1.bar(x, raw_ph, width=w, label="Raw Strict (A27 5G)", color="#ff7f0e", edgecolor="black", linewidth=0.5)
-    b3 = ax1.bar([i + w for i in x], rec_ph, width=w, label="SEAF Gate (Both)", color="#2ca02c", edgecolor="black", linewidth=0.5)
+    b3 = ax1.bar([i + w for i in x], rec_ph, width=w, label="GATE Schema Filter (Both)", color="#2ca02c", edgecolor="black", linewidth=0.5)
 
     for bars, vals in [(b1, raw_pc), (b2, raw_ph), (b3, rec_ph)]:
         for bar, val in zip(bars, vals):

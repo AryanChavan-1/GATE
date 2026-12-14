@@ -11,7 +11,7 @@ def load_if_exists(name: str):
 
 
 def main():
-    lines = ["# SEAF-SDA True-Edge Benchmark Summary (RQ1–RQ4)", ""]
+    lines = ["# GATE True-Edge Benchmark Summary (RQ1–RQ4)", ""]
 
     # Exp A
     exp_a_files = [
